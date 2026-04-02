@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>📅 年間目標 & クォーター管理 | Checkin App</title>
+  <!-- favicon -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📅</text></svg>">
+  <!-- 外部CSS読み込み -->
+  <link rel="stylesheet" href="../common/app-styles.css">
+  <link rel="stylesheet" href="yearly-goals.css">
+</head>
+<body>
+  <!-- 共通ヘッダーの読み込み -->
+  <div id="header-placeholder"></div>
+
+  <div class="container workflow-container" data-workflow="operations">
+    <div class="page-header">
+      <h1 class="page-title">📅 年間目標 & クォーター管理</h1>
+      <p class="page-subtitle">1年を通した目標設定と四半期ごとの進捗管理</p>
+    </div>
+
+    <!-- ワークフローステップセレクター -->
+    <div id="workflowSelector" class="workflow-selector">
+      <div class="workflow-header">
+        <h2>ワークフロー進捗</h2>
+        <p class="workflow-description">現在のフェーズを選択して、必要な機能に絞り込む</p>
+      </div>
+      <div class="workflow-steps">
+        <button class="workflow-step" data-step="yearly-goals">
+          <span class="step-number">①</span>
+          <span class="step-title">年間目標設定</span>
+          <span class="step-desc">年間目標を設定</span>
+        </button>
+        <button class="workflow-step" data-step="quarter-goals">
+          <span class="step-number">②</span>
+          <span class="step-title">クォーター目標設定</span>
+          <span class="step-desc">四半期目標を設定</span>
+        </button>
+        <button class="workflow-step" data-step="operations">
+          <span class="step-number">③</span>
+          <span class="step-title">運用モード</span>
+          <span class="step-desc">日々の進捗を管理</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- 年間目標追加ボタン -->
+    <div class="add-goal-container">
+      <button id="addYearlyGoal" class="add-yearly-goal-btn">
+        ✨ 新しい年間目標を追加
+      </button>
+    </div>
+
+    <!-- 年間目標リスト -->
+    <div id="yearlyGoalsList">
+      <!-- 年間目標がここに動的に追加される -->
+    </div>
+  </div>
+
+  <!-- 外部JavaScript読み込み -->
+  <script src="../common/firebase-utils.js" type="module"></script>
+  <script type="module" src="yearly-goals-init.js"></script>
+</body>
+</html>

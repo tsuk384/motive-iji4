@@ -1,0 +1,144 @@
+{
+  "config": {
+    "rootDir": "/home/yutotsukamoto/work/jibunfta_moti_sb",
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "reporter": [
+      [
+        "json"
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "quiet": false,
+    "projects": [
+      {
+        "outputDir": "/home/yutotsukamoto/work/jibunfta_moti_sb/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "",
+        "name": "",
+        "testDir": "/home/yutotsukamoto/work/jibunfta_moti_sb",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 30000
+      }
+    ],
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "missing",
+    "updateSourceMethod": "patch",
+    "version": "1.57.0",
+    "workers": 4,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "tests/jibunfta-ui.spec.js",
+      "file": "tests/jibunfta-ui.spec.js",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "jibunFTA UI (basic)",
+          "file": "tests/jibunfta-ui.spec.js",
+          "line": 19,
+          "column": 6,
+          "specs": [
+            {
+              "title": "view mode toggle switches between full and dual",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "timedOut",
+                      "duration": 30180,
+                      "error": {
+                        "message": "\u001b[31mTest timeout of 30000ms exceeded.\u001b[39m",
+                        "stack": "\u001b[31mTest timeout of 30000ms exceeded.\u001b[39m"
+                      },
+                      "errors": [
+                        {
+                          "message": "\u001b[31mTest timeout of 30000ms exceeded.\u001b[39m"
+                        },
+                        {
+                          "location": {
+                            "file": "/home/yutotsukamoto/work/jibunfta_moti_sb/tests/helpers/auth.js",
+                            "column": 12,
+                            "line": 20
+                          },
+                          "message": "Error: page.waitForFunction: Test timeout of 30000ms exceeded.\n\n   at tests/helpers/auth.js:20\n\n  18 |       page.click('#email-login-form button[type=\"submit\"]'),\n  19 |       // wait for either navigation or session state to update\n> 20 |       page.waitForFunction(() => !!sessionStorage.getItem('user_uid'))\n     |            ^\n  21 |     ]);\n  22 |   } catch (e) {\n  23 |     // On failure, capture debug artifacts to help investigate login issues\n    at loginWithEmail (/home/yutotsukamoto/work/jibunfta_moti_sb/tests/helpers/auth.js:20:12)\n    at /home/yutotsukamoto/work/jibunfta_moti_sb/tests/jibunfta-ui.spec.js:27:5"
+                        }
+                      ],
+                      "stdout": [
+                        {
+                          "text": "Page console logs during login attempt:\n Connecting Auth emulator at http://localhost:9099\nConnecting Firestore emulator at localhost:8080\nFirebase初期化完了\nユーザーがログアウト中です\nFailed to load resource: the server responded with a status of 400 (Bad Request)\nメール/パスワード ログインエラー: FirebaseError: Firebase: Error (auth/user-not-found).\n    at createErrorInternal (https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js:1:29120)\n    at _fail (https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js:1:28206)\n    at _performFetchWithErrorHandling (https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js:1:35684)\n    at async _performSignInRequest (https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js:1:35857)\n    at async _signInWithCredential (https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js:1:90430)\n    at async HTMLFormElement.loginWithEmail (http://localhost:5000/auth/auth.js:326:20)\nAuth Error: このメールアドレスは登録されていません\n"
+                        }
+                      ],
+                      "stderr": [
+                        {
+                          "text": "Failed to save screenshot: page.screenshot: Target page, context or browser has been closed\n    at loginWithEmail \u001b[90m(/home/yutotsukamoto/work/jibunfta_moti_sb/\u001b[39mtests/helpers/auth.js:27:18\u001b[90m)\u001b[39m\n    at \u001b[90m/home/yutotsukamoto/work/jibunfta_moti_sb/\u001b[39mtests/jibunfta-ui.spec.js:27:5\n"
+                        }
+                      ],
+                      "retry": 0,
+                      "startTime": "2026-01-14T12:37:04.911Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "/home/yutotsukamoto/work/jibunfta_moti_sb/test-results/tests-jibunfta-ui-jibunFTA-22a0f-tches-between-full-and-dual/error-context.md"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "939bed4a6f0cde1df3f2-d05a4a037a5ea2cb9e97",
+              "file": "tests/jibunfta-ui.spec.js",
+              "line": 26,
+              "column": 3
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-01-14T12:37:02.677Z",
+    "duration": 32986.888999999996,
+    "expected": 0,
+    "skipped": 0,
+    "unexpected": 1,
+    "flaky": 0
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "name": "motive-project-copy",
+  "version": "1.0.0",
+  "description": "Automated script to copy motive-iji_sb to motive-iji3, motive-iji4 etc.",
+  "main": "copy-to-repos.js",
+  "scripts": {
+    "start": "node copy-to-repos.js",
+    "copy": "node copy-to-repos.js"
+  },
+  "dependencies": {
+    "axios": "^1.6.0",
+    "fs-extra": "^11.2.0",
+    "inquirer": "^8.2.5",
+    "chalk": "^4.1.2",
+    "dotenv": "^16.3.1"
+  },
+  "devDependencies": {},
+  "author": "",
+  "license": "MIT"
+}

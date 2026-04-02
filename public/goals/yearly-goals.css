@@ -1,0 +1,1641 @@
+/* 年間目標コンパクトレイアウト用CSS */
+
+/* 年間目標とクォーター目標の統合レイアウト */
+.yearly-goal-container {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 1.5rem;
+  margin-bottom: 3rem;
+  min-height: 600px;
+}
+
+/* 年間目標セクション（左側） */
+.yearly-goal-section {
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  color: white;
+  padding: 1.5rem;
+  border-radius: 12px;
+  position: sticky;
+  top: 20px;
+  height: fit-content;
+  box-shadow: 0 8px 24px rgba(102, 126, 234, 0.3);
+}
+
+.yearly-goal-header {
+  text-align: center;
+  margin-bottom: 1.5rem;
+  padding-bottom: 1rem;
+  border-bottom: 2px solid rgba(255, 255, 255, 0.3);
+}
+
+.yearly-goal-title {
+  font-size: 1.4rem;
+  font-weight: bold;
+  margin-bottom: 0.5rem;
+}
+
+.goal-id-display {
+  font-family: monospace;
+  font-size: 0.9rem;
+  background: rgba(255, 255, 255, 0.2);
+  padding: 0.3rem 0.8rem;
+  border-radius: 20px;
+  display: inline-block;
+}
+
+.yearly-goal-input {
+  width: 100%;
+  min-height: 120px;
+  padding: 1rem;
+  border: none;
+  border-radius: 8px;
+  font-size: 1rem;
+  resize: vertical;
+  background: rgba(255, 255, 255, 0.95);
+  color: #333;
+  margin-bottom: 1rem;
+}
+
+/* 旧形式対応: yearly-goal-item */
+.yearly-goal-item {
+  background: white;
+  padding: 1rem;
+  border-radius: 8px;
+  margin-bottom: 1rem;
+}
+
+.goal-text {
+  width: 100%;
+  padding: 0.8rem;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  margin-bottom: 0.5rem;
+}
+
+.mandala-links-section {
+  background: rgba(255, 255, 255, 0.1);
+  padding: 1rem;
+  border-radius: 8px;
+  margin-bottom: 1rem;
+}
+
+.mandala-links-title {
+  font-size: 1.1rem;
+  margin-bottom: 0.8rem;
+  font-weight: 600;
+}
+
+.mandala-links-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.mandala-link-item {
+  background: rgba(255, 255, 255, 0.9);
+  color: #333;
+  padding: 0.4rem 0.8rem;
+  border-radius: 15px;
+  font-size: 0.85rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  transition: all 0.3s ease;
+}
+
+/* 年間目標側：クォーター目標で使用されている（緑） */
+.mandala-link-item.linked-in-quarter {
+  background: linear-gradient(135deg, #d4edda, #c3e6cb);
+  border: 2px solid #28a745;
+  color: #155724;
+  font-weight: 600;
+}
+
+/* 年間目標側：クォーター目標で未使用（黄色） */
+.mandala-link-item.not-linked-in-quarter {
+  background: linear-gradient(135deg, #fff3cd, #ffeaa7);
+  border: 2px solid #ffc107;
+  color: #856404;
+}
+
+.add-mandala-link-btn {
+  background: #4CAF50;
+  color: white;
+  border: none;
+  padding: 0.6rem 1rem;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  width: 100%;
+}
+
+.yearly-goal-actions {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 1rem;
+}
+
+.save-goal-btn, .delete-goal-btn {
+  flex: 1;
+  padding: 0.8rem;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.save-goal-btn {
+  background: #4CAF50;
+  color: white;
+}
+
+.delete-goal-btn {
+  background: #f44336;
+  color: white;
+}
+
+/* クォーター目標セクション（右側） */
+.quarters-section {
+  background: white;
+  border-radius: 12px;
+  padding: 1.5rem;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+}
+
+.quarters-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 2rem;
+  padding-bottom: 1rem;
+  border-bottom: 2px solid #f0f0f0;
+}
+
+.quarters-header-actions {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.help-btn {
+  background: #17a2b8;
+  color: white;
+  border: none;
+  padding: 0.6rem 1rem;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 0.85rem;
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+.help-btn:hover {
+  background: #138496;
+}
+
+.quarters-title {
+  font-size: 1.4rem;
+  font-weight: bold;
+  color: #333;
+}
+
+.add-quarter-goal-btn {
+  background: #007bff;
+  color: white;
+  border: none;
+  padding: 0.8rem 1.2rem;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.quarter-goals-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.quarter-goal-item {
+  background: #f8f9fa;
+  border: 2px solid #e9ecef;
+  border-radius: 8px;
+  padding: 1rem;
+  transition: all 0.3s ease;
+  position: relative;
+}
+
+.quarter-goal-item:hover {
+  border-color: #007bff;
+  box-shadow: 0 4px 12px rgba(0, 123, 255, 0.15);
+}
+
+.quarter-goal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+
+.quarter-goal-title {
+  font-size: 1rem;
+  font-weight: 600;
+  color: #495057;
+}
+
+.quarter-goal-id {
+  font-family: monospace;
+  font-size: 0.8rem;
+  background: #e3f2fd;
+  padding: 0.2rem 0.6rem;
+  border-radius: 12px;
+  color: #1976d2;
+}
+
+.quarter-goal-actions {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.quarter-goal-btn {
+  padding: 0.4rem 0.8rem;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 0.8rem;
+}
+
+.save-quarter-btn {
+  background: #28a745;
+  color: white;
+}
+
+.delete-quarter-btn {
+  background: #dc3545;
+  color: white;
+}
+
+.quarter-goal-content {
+  display: grid;
+  grid-template-columns: 1fr 150px;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.quarter-goal-input {
+  width: 100%;
+  min-height: 80px;
+  padding: 0.8rem;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  resize: vertical;
+  font-size: 0.9rem;
+}
+
+.quarter-meta-info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.quarter-period-select, .quarter-status-select {
+  width: 100%;
+  padding: 0.6rem;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  font-size: 0.85rem;
+}
+
+.quarter-mandala-section {
+  background: #f0f8ff;
+  padding: 0.8rem;
+  border-radius: 6px;
+  margin-top: 0.5rem;
+}
+
+.quarter-mandala-title {
+  font-size: 0.85rem;
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+  color: #333;
+}
+
+.quarter-mandala-ids {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+  margin-bottom: 0.5rem;
+  min-height: 24px;
+}
+
+.mandala-id-tag {
+  background: #e3f2fd;
+  border: 1px solid #2196f3;
+  padding: 0.2rem 0.5rem;
+  border-radius: 10px;
+  font-size: 0.75rem;
+  color: #1976d2;
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+.add-quarter-mandala-btn {
+  background: #007bff;
+  color: white;
+  border: none;
+  padding: 0.4rem 0.8rem;
+  border-radius: 15px;
+  cursor: pointer;
+  font-size: 0.8rem;
+  width: 100%;
+}
+
+/* 年間目標なしの状態 */
+.no-goals-message {
+  text-align: center;
+  padding: 3rem;
+  color: #666;
+  font-size: 1.1rem;
+}
+
+/* 追加ボタン */
+.add-goal-container {
+  text-align: center;
+  margin: 2rem 0;
+}
+
+.add-yearly-goal-btn {
+  background: linear-gradient(135deg, #4CAF50, #45a049);
+  color: white;
+  border: none;
+  padding: 1.2rem 2.5rem;
+  border-radius: 10px;
+  cursor: pointer;
+  font-size: 1.1rem;
+  font-weight: bold;
+  box-shadow: 0 4px 12px rgba(76, 175, 80, 0.3);
+  transition: all 0.3s ease;
+}
+
+.add-yearly-goal-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(76, 175, 80, 0.4);
+}
+
+/* レスポンシブ対応 */
+@media (max-width: 1024px) {
+  .yearly-goal-container {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+  
+  .yearly-goal-section {
+    position: relative;
+    top: auto;
+  }
+}
+
+@media (max-width: 768px) {
+  .quarters-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .yearly-goal-container {
+    gap: 1rem;
+  }
+}
+
+/* 空の状態 */
+.no-quarter-goals {
+  text-align: center;
+  padding: 2rem;
+  color: #666;
+  font-style: italic;
+}
+
+/* 達成度評価セクション */
+.quarter-achievement-section {
+  background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+  border: 1px solid #dee2e6;
+  border-radius: 8px;
+  padding: 1rem;
+  margin-top: 1rem;
+}
+
+.achievement-title {
+  font-size: 1rem;
+  font-weight: 600;
+  margin-bottom: 0.8rem;
+  color: #495057;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.achievement-selector {
+  display: flex;
+  gap: 1rem;
+  margin-bottom: 1rem;
+  flex-wrap: wrap;
+}
+
+.achievement-selector label {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  cursor: pointer;
+  padding: 0.5rem 1rem;
+  border-radius: 20px;
+  border: 2px solid transparent;
+  transition: all 0.3s ease;
+  background: white;
+}
+
+.achievement-selector label:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.achievement-selector input[type="radio"] {
+  display: none;
+}
+
+.achievement-selector input[type="radio"]:checked + .achievement-label {
+  font-weight: bold;
+}
+
+.achievement-selector label:has(input:checked) {
+  transform: scale(1.05);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.achievement-label.good {
+  color: #28a745;
+}
+
+.achievement-selector label:has(input[value="◯"]:checked) {
+  border-color: #28a745;
+  background: linear-gradient(135deg, #d4edda, #c3e6cb);
+}
+
+.achievement-label.partial {
+  color: #ffc107;
+}
+
+.achievement-selector label:has(input[value="△"]:checked) {
+  border-color: #ffc107;
+  background: linear-gradient(135deg, #fff3cd, #ffeaa7);
+}
+
+.achievement-label.poor {
+  color: #dc3545;
+}
+
+.achievement-selector label:has(input[value="✕"]:checked) {
+  border-color: #dc3545;
+  background: linear-gradient(135deg, #f8d7da, #f5c6cb);
+}
+
+/* 判断基準セクション */
+.criteria-section {
+  border-top: 1px solid #dee2e6;
+  padding-top: 1rem;
+}
+
+.criteria-header {
+  margin-bottom: 0.8rem;
+}
+
+.criteria-toggle {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  cursor: pointer;
+  font-size: 0.9rem;
+  color: #6c757d;
+}
+
+.criteria-toggle input[type="checkbox"] {
+  transform: scale(1.2);
+}
+
+.criteria-content {
+  margin-top: 0.8rem;
+}
+
+.criteria-input {
+  width: 100%;
+  min-height: 80px;
+  padding: 0.8rem;
+  border: 1px solid #ced4da;
+  border-radius: 6px;
+  font-size: 0.85rem;
+  resize: vertical;
+  background: #f8f9fa;
+  color: #495057;
+}
+
+/* マンダラリンク項目 */
+.quarter-mandala-link-item {
+  background: #e3f2fd;
+  border: 1px solid #2196f3;
+  border-radius: 15px;
+  padding: 0.3rem 0.6rem;
+  font-size: 0.75rem;
+  color: #1976d2;
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+  margin: 0.2rem;
+  transition: all 0.2s ease;
+}
+
+/* クォーター側：年間目標で紐づいている（緑） */
+.quarter-mandala-link-item.linked {
+  background: linear-gradient(135deg, #d4edda, #c3e6cb);
+  border: 1px solid #28a745;
+  color: #155724;
+  font-weight: 600;
+}
+
+/* クォーター側：年間目標で未紐づき（グレーアウト） */
+.quarter-mandala-link-item.unlinked {
+  background: #e0e0e0;
+  border: 1px solid #999;
+  color: #666;
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.remove-quarter-mandala-link-btn {
+  background: none;
+  border: none;
+  color: #dc3545;
+  cursor: pointer;
+  font-size: 0.7rem;
+  padding: 0;
+  line-height: 1;
+}
+
+/* 習慣項目セクション */
+.quarter-habits-section {
+  background: #f0fff0;
+  padding: 0.8rem;
+  border-radius: 6px;
+  margin-top: 0.5rem;
+}
+
+.quarter-habits-title {
+  font-size: 0.85rem;
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+  color: #333;
+}
+
+.quarter-habits-ids {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+  margin-bottom: 0.5rem;
+  min-height: 24px;
+}
+
+.quarter-habit-link-item {
+  background: #e8f5e8;
+  border: 1px solid #4caf50;
+  border-radius: 15px;
+  padding: 0.3rem 0.6rem;
+  font-size: 0.75rem;
+  color: #2e7d32;
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+  margin: 0.2rem;
+}
+
+.remove-quarter-habit-link-btn {
+  background: none;
+  border: none;
+  color: #dc3545;
+  cursor: pointer;
+  font-size: 0.7rem;
+  padding: 0;
+  line-height: 1;
+}
+
+.add-quarter-habit-btn {
+  background: #4caf50;
+  color: white;
+  border: none;
+  padding: 0.4rem 0.8rem;
+  border-radius: 15px;
+  cursor: pointer;
+  font-size: 0.8rem;
+  width: 100%;
+}
+
+/* ヘルプモーダル */
+.help-modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+.help-modal-content {
+  background: white;
+  border-radius: 12px;
+  max-width: 600px;
+  max-height: 80vh;
+  overflow-y: auto;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+}
+
+.help-modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.5rem 2rem;
+  border-bottom: 1px solid #eee;
+}
+
+.help-modal-header h2 {
+  margin: 0;
+  color: #333;
+}
+
+.help-modal-close {
+  background: #dc3545;
+  color: white;
+  border: none;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  cursor: pointer;
+  font-size: 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.help-modal-body {
+  padding: 2rem;
+}
+
+.help-modal-body ol, .help-modal-body ul {
+  padding-left: 1.5rem;
+}
+
+.help-modal-body li {
+  margin-bottom: 0.5rem;
+  line-height: 1.6;
+}
+
+.help-tips {
+  background: #f8f9fa;
+  border-left: 4px solid #17a2b8;
+  padding: 1rem;
+  margin-top: 1.5rem;
+  border-radius: 4px;
+}
+
+.help-tips h3 {
+  margin: 0 0 1rem 0;
+  color: #17a2b8;
+}
+
+.help-tips ul {
+  margin: 0;
+}
+
+/* ガイド表示の改良 */
+.guide-note {
+  font-size: 0.85rem;
+  color: #6c757d;
+  font-style: italic;
+  margin-top: 0.5rem;
+}
+
+/* 選択モーダル */
+.selection-modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+.selection-modal-content {
+  background: white;
+  border-radius: 10px;
+  padding: 20px;
+  max-width: 500px;
+  width: 90%;
+  max-height: 70vh;
+  overflow-y: auto;
+}
+
+.selection-modal h3 {
+  margin-top: 0;
+  color: #333;
+  text-align: center;
+}
+
+.selection-list {
+  list-style: none;
+  padding: 0;
+  margin: 15px 0;
+}
+
+.selection-item {
+  padding: 12px;
+  margin: 8px 0;
+  background: #f5f5f5;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.selection-item:hover {
+  background: #e0e0e0;
+}
+
+.selection-item.selected {
+  background: #007acc;
+  color: white;
+}
+
+.modal-buttons {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 20px;
+}
+
+.modal-buttons button {
+  padding: 10px 20px;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.modal-cancel {
+  background: #ccc;
+  color: #333;
+}
+
+.modal-confirm {
+  background: #007acc;
+  color: white;
+}
+
+/* 実施項目作成モーダル用スタイル */
+.implementation-modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+.implementation-modal-content {
+  background: white;
+  border-radius: 10px;
+  padding: 25px;
+  max-width: 600px;
+  width: 90%;
+  max-height: 80vh;
+  overflow-y: auto;
+}
+
+.implementation-modal h3 {
+  margin-top: 0;
+  color: #333;
+  text-align: center;
+  border-bottom: 2px solid #007acc;
+  padding-bottom: 10px;
+}
+
+.implementation-form {
+  margin: 20px 0;
+}
+
+.implementation-form label {
+  display: block;
+  margin-bottom: 5px;
+  font-weight: bold;
+  color: #555;
+}
+
+.implementation-form input,
+.implementation-form textarea {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #ddd;
+  border-radius: 5px;
+  font-size: 14px;
+  box-sizing: border-box;
+}
+
+.implementation-form textarea {
+  height: 80px;
+  resize: vertical;
+}
+
+.implementation-form .form-group {
+  margin-bottom: 15px;
+}
+
+/* チェックインタイミング設定用スタイル */
+.checkin-timing-info {
+  background: #e8f4fd;
+  border: 1px solid #bee5eb;
+  border-radius: 6px;
+  padding: 0.8rem;
+  margin-top: 0.5rem;
+  font-size: 0.85rem;
+  color: #0c5460;
+}
+
+.checkin-timing-info h5 {
+  margin: 0 0 0.5rem 0;
+  color: #0c5460;
+  font-size: 0.9rem;
+}
+
+.checkin-timing-info ul {
+  margin: 0;
+  padding-left: 1.2rem;
+}
+
+.checkin-timing-info li {
+  margin-bottom: 0.2rem;
+}
+
+/* 集計方法設定用スタイル */
+.monitoring-info {
+  background: #f8f9fa;
+  border: 1px solid #dee2e6;
+  border-radius: 6px;
+  padding: 0.6rem;
+  margin-top: 0.5rem;
+  font-size: 0.8rem;
+  color: #6c757d;
+}
+
+/* 設定更新時のスタイル */
+.existing-habit-indicator {
+  background: linear-gradient(135deg, #d4edda, #c3e6cb);
+  border: 1px solid #28a745;
+  border-radius: 6px;
+  padding: 0.8rem;
+  margin-bottom: 1rem;
+  color: #155724;
+}
+
+.existing-habit-indicator h5 {
+  margin: 0 0 0.3rem 0;
+  color: #155724;
+  font-size: 0.9rem;
+}
+
+.implementation-buttons {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 25px;
+}
+
+.implementation-buttons button {
+  padding: 12px 25px;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 14px;
+  transition: background-color 0.2s;
+}
+
+.implementation-cancel {
+  background: #ccc;
+  color: #333;
+}
+
+.implementation-cancel:hover {
+  background: #bbb;
+}
+
+.implementation-create {
+  background: #28a745;
+  color: white;
+}
+
+.implementation-create:hover {
+  background: #218838;
+}
+
+/* 習慣項目リンクのスタイル改善 */
+.quarter-habit-link-item {
+  display: flex;
+  align-items: center;
+  padding: 8px 12px;
+  margin: 5px 0;
+  background: #f8f9fa;
+  border-radius: 5px;
+  border-left: 4px solid #007acc;
+}
+
+.quarter-habit-link-item.implementation-item {
+  border-left-color: #28a745;
+  background: #f0f8f0;
+}
+
+.habit-link-icon {
+  margin-right: 8px;
+  font-size: 16px;
+}
+
+.habit-link-text {
+  flex: 1;
+  font-weight: bold;
+  color: #333;
+}
+
+.habit-link-type {
+  font-size: 12px;
+  color: #666;
+  margin-left: 8px;
+  font-style: italic;
+}
+
+.remove-quarter-habit-link-btn {
+  margin-left: 10px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 2px;
+  border-radius: 3px;
+  transition: background-color 0.2s;
+}
+
+.remove-quarter-habit-link-btn:hover {
+  background: rgba(255, 0, 0, 0.1);
+}
+
+/* ガイドセクション */
+.quarter-guide {
+  background: linear-gradient(135deg, #fff9c4, #f9f7cd);
+  border: 2px solid #f39c12;
+  border-radius: 12px;
+  padding: 1rem;
+  margin-bottom: 1.5rem;
+  box-shadow: 0 4px 12px rgba(243, 156, 18, 0.2);
+}
+
+.guide-header {
+  font-size: 0.95rem;
+  font-weight: bold;
+  color: #d68910;
+  margin-bottom: 0.6rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.guide-content {
+  color: #5d4e00;
+  line-height: 1.4;
+}
+
+.guide-section {
+  margin-bottom: 0.3rem;
+  padding: 0.7rem;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.7);
+}
+
+.guide-section h4 {
+  margin: 0 0 0.4rem 0;
+  color: #333;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.guide-section p {
+  margin: 0;
+  font-size: 0.85rem;
+}
+
+.guide-section.warning {
+  background: linear-gradient(135deg, #fff2cd, #ffeaa7);
+  border-left: 4px solid #f39c12;
+}
+
+.guide-section.success {
+  background: linear-gradient(135deg, #d4edda, #c3e6cb);
+  border-left: 4px solid #28a745;
+}
+
+.guide-section.info {
+  background: linear-gradient(135deg, #d1ecf1, #bee5eb);
+  border-left: 4px solid #17a2b8;
+}
+
+/* レスポンシブ調整 */
+@media (max-width: 768px) {
+  .achievement-selector {
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+  
+  .achievement-selector label {
+    justify-content: center;
+  }
+  
+  .quarter-goal-content {
+    grid-template-columns: 1fr;
+  }
+  
+  .quarter-meta-info {
+    flex-direction: row;
+    gap: 1rem;
+  }
+}
+
+/* ワークフロー進捗セレクター */
+.workflow-selector {
+  position: static;
+  z-index: 100;
+  background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+  padding: 2rem 1.5rem;
+  margin: 0 0 2rem 0;
+  border-bottom: 3px solid #667eea;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.workflow-header {
+  text-align: center;
+  margin-bottom: 1.5rem;
+}
+
+.workflow-header h2 {
+  margin: 0 0 0.5rem 0;
+  font-size: 1.5rem;
+  color: #333;
+  font-weight: 700;
+}
+
+.workflow-description {
+  margin: 0;
+  color: #666;
+  font-size: 0.95rem;
+}
+
+.workflow-steps {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1rem;
+  max-width: 100%;
+}
+
+.workflow-step {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 1.2rem;
+  border: 2px solid #ddd;
+  border-radius: 12px;
+  background: white;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-size: 0.95rem;
+  gap: 0.5rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.workflow-step::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(102, 126, 234, 0), rgba(102, 126, 234, 0.1));
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+}
+
+.workflow-step:hover {
+  border-color: #667eea;
+  box-shadow: 0 4px 12px rgba(102, 126, 234, 0.2);
+  transform: translateY(-2px);
+}
+
+.workflow-step:hover::before {
+  opacity: 1;
+}
+
+.workflow-step.active {
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  color: white;
+  border-color: #667eea;
+  box-shadow: 0 6px 20px rgba(102, 126, 234, 0.4);
+  transform: scale(1.02);
+}
+
+.workflow-step.active .step-number {
+  background: rgba(255, 255, 255, 0.3);
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 1.2rem;
+}
+
+.step-number {
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: #667eea;
+}
+
+.workflow-step.active .step-number {
+  color: white;
+}
+
+.step-title {
+  font-weight: 600;
+  font-size: 1rem;
+  color: #333;
+}
+
+.workflow-step.active .step-title {
+  color: white;
+}
+
+.step-desc {
+  font-size: 0.85rem;
+  color: #888;
+  text-align: center;
+}
+
+.workflow-step.active .step-desc {
+  color: rgba(255, 255, 255, 0.9);
+}
+
+/* ワークフローに応じた表示制御 */
+.workflow-container[data-workflow="yearly-goals"] .only-quarter,
+.workflow-container[data-workflow="yearly-goals"] .only-operations,
+.workflow-container[data-workflow="quarter-goals"] .only-yearly,
+.workflow-container[data-workflow="quarter-goals"] .only-operations,
+.workflow-container[data-workflow="operations"] .only-yearly,
+.workflow-container[data-workflow="operations"] .only-quarter {
+  display: none;
+}
+
+/* モバイル対応 */
+@media (max-width: 768px) {
+  .workflow-selector {
+    margin: -1.5rem -1.5rem 1.5rem -1.5rem;
+    padding: 1.5rem 1rem;
+  }
+
+  .workflow-steps {
+    grid-template-columns: 1fr;
+  }
+
+  .workflow-step {
+    padding: 1rem;
+  }
+
+  .step-number {
+    font-size: 1.5rem;
+  }
+
+  .step-title {
+    font-size: 0.95rem;
+  }
+}
+
+/* ツリー形式の年間目標・クォーター目標表示用CSS */
+
+.yearly-goal-tree-container {
+  background: white;
+  border-left: 4px solid #667eea;
+  border-radius: 8px;
+  padding: 0;
+  margin-bottom: 1.5rem;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+}
+
+.tree-yearly-goal-item {
+  display: flex;
+  align-items: center;
+  padding: 1.2rem;
+  background: linear-gradient(135deg, #667eea15, #764ba215);
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.tree-yearly-goal-item:hover {
+  background: linear-gradient(135deg, #667eea25, #764ba225);
+}
+
+.tree-collapse-btn {
+  background: none;
+  border: none;
+  font-size: 1.3rem;
+  margin-right: 1rem;
+  cursor: pointer;
+  padding: 0.2rem 0.5rem;
+  border-radius: 4px;
+  transition: background-color 0.2s ease;
+  flex-shrink: 0;
+}
+
+.tree-collapse-btn:hover {
+  background-color: rgba(102, 126, 234, 0.2);
+}
+
+.tree-yearly-goal-content {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  flex-grow: 1;
+}
+
+.tree-yearly-label {
+  font-family: monospace;
+  font-size: 0.9rem;
+  color: #667eea;
+  font-weight: 600;
+}
+
+.tree-yearly-text {
+  font-size: 1.1rem;
+  color: #333;
+  font-weight: 500;
+}
+
+.tree-quarters-container {
+  padding: 0.5rem 0;
+  background-color: #f9f9f9;
+  border-top: 1px solid #eee;
+  max-height: 500px;
+  overflow-y: auto;
+  transition: max-height 0.3s ease;
+}
+
+.tree-quarter-item {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.8rem 2rem;
+  border-bottom: 1px solid #f0f0f0;
+  transition: background-color 0.2s ease;
+}
+
+.tree-quarter-item:hover {
+  background-color: #f5f5f5;
+}
+
+.tree-quarter-item:last-child {
+  border-bottom: none;
+}
+
+.tree-item-label {
+  flex-grow: 1;
+  color: #555;
+  font-size: 1rem;
+  word-break: break-word;
+}
+
+.tree-item-id {
+  font-family: monospace;
+  font-size: 0.85rem;
+  color: #999;
+  background: #f0f0f0;
+  padding: 0.3rem 0.6rem;
+  border-radius: 3px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.tree-no-quarters {
+  padding: 1.5rem 2rem;
+  text-align: center;
+  color: #999;
+  font-size: 0.95rem;
+  background-color: #fafafa;
+}
+
+/* ツリービュー用クォーター詳細セクション */
+.tree-quarter-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.tree-quarter-details {
+  margin-top: 0.8rem;
+  padding: 0.8rem;
+  background: #f8f9fa;
+  border-left: 3px solid #3498db;
+  border-radius: 4px;
+}
+
+.tree-quarter-meta {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.8rem;
+  margin-bottom: 1rem;
+}
+
+.tree-meta-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.tree-meta-field label {
+  font-weight: bold;
+  font-size: 0.85rem;
+  color: #555;
+}
+
+.tree-meta-field select {
+  padding: 0.4rem;
+  border: 1px solid #bdc3c7;
+  border-radius: 3px;
+  background-color: white;
+}
+
+.tree-quarter-habits {
+  margin: 0.8rem 0;
+  padding: 0.8rem;
+  background: #f0f7ff;
+  border-radius: 4px;
+}
+
+.tree-habits-title {
+  font-weight: bold;
+  font-size: 0.9rem;
+  margin-bottom: 0.6rem;
+  color: #2c3e50;
+}
+
+.tree-habits-list {
+  min-height: 20px;
+  margin-bottom: 0.6rem;
+}
+
+.tree-habit-link-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.5rem 0.8rem;
+  background: #ecf0f1;
+  border-radius: 3px;
+  margin: 4px 0;
+  font-size: 0.9em;
+}
+
+.tree-add-habit-btn {
+  font-size: 0.85em;
+  padding: 4px 8px;
+  margin-top: 8px;
+  background: #3498db;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.tree-add-habit-btn:hover {
+  background: #2980b9;
+}
+
+.tree-quarter-toggle-btn {
+  padding: 4px 8px;
+  background: #3498db;
+  color: white;
+  border: none;
+  border-radius: 3px;
+  cursor: pointer;
+  font-size: 0.85em;
+  transition: background 0.2s;
+}
+
+.tree-quarter-toggle-btn:hover {
+  background: #2980b9;
+}
+
+.tree-save-quarter-btn {
+  background: #27ae60;
+  color: white;
+  padding: 6px 12px;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 0.85em;
+  transition: background 0.2s;
+}
+
+.tree-save-quarter-btn:hover {
+  background: #229954;
+}
+
+.tree-delete-quarter-btn {
+  background: #e74c3c;
+  color: white;
+  padding: 6px 12px;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 0.85em;
+  transition: background 0.2s;
+}
+
+.tree-delete-quarter-btn:hover {
+  background: #c0392b;
+}
+
+/* レスポンシブ対応 */
+@media (max-width: 768px) {
+  .tree-yearly-goal-item {
+    padding: 1rem;
+  }
+
+  .tree-collapse-btn {
+    font-size: 1.1rem;
+    margin-right: 0.8rem;
+  }
+
+  .tree-yearly-label {
+    font-size: 0.85rem;
+  }
+
+  .tree-yearly-text {
+    font-size: 1rem;
+  }
+
+  .tree-quarter-item {
+    padding: 0.7rem 1.5rem;
+    gap: 0.8rem;
+  }
+
+  .tree-item-label {
+    font-size: 0.95rem;
+  }
+
+  .tree-item-id {
+    font-size: 0.8rem;
+  }
+  
+  .tree-quarter-meta {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ツリービュー：年間目標詳細セクション */
+.tree-yearly-details {
+  margin: 1rem 0;
+  padding: 1rem;
+  background: rgba(255,255,255,0.08);
+  border-radius: 8px;
+  border-left: 3px solid #3498db;
+}
+
+/* ツリービュー：年間目標入力フィールド */
+.tree-yearly-goal-input {
+  font-family: inherit;
+}
+
+.tree-yearly-goal-input:focus {
+  outline: none;
+  background: rgba(255,255,255,0.15) !important;
+  border-color: #3498db !important;
+  box-shadow: 0 0 8px rgba(52, 152, 219, 0.3);
+}
+
+/* ツリービュー：マンダラセクション */
+.tree-yearly-mandala-section {
+  margin-top: 1rem;
+  padding: 1rem;
+  background: rgba(255,200,87,0.12);
+  border-radius: 8px;
+  border: 2px solid rgba(255,200,87,0.4);
+  border-left: 4px solid #ffc857;
+}
+
+.tree-mandala-title {
+  font-size: 1.1em;
+  font-weight: 700;
+  color: #ffc857;
+  margin-bottom: 1rem;
+}
+
+.tree-mandala-links-container {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+  margin-bottom: 1rem;
+  min-height: auto;
+}
+
+.tree-mandala-link-item {
+  background: linear-gradient(135deg, rgba(255,243,205,0.95), rgba(255,250,230,0.95));
+  color: #333;
+  padding: 0.9rem 1rem;
+  border-radius: 6px;
+  font-size: 1em;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  border: 2px solid rgba(255,200,87,0.6);
+  box-shadow: 0 2px 6px rgba(255,200,87,0.15);
+  transition: all 0.2s ease;
+}
+
+.tree-mandala-link-item:hover {
+  background: linear-gradient(135deg, rgba(255,243,205,1), rgba(255,250,230,1));
+  border-color: #ffc857;
+  box-shadow: 0 4px 12px rgba(255,200,87,0.3);
+  transform: translateX(4px);
+}
+
+.tree-mandala-link-item span {
+  flex: 1;
+  font-weight: 500;
+  color: #333;
+}
+
+.tree-mandala-link-item:hover {
+  background: rgba(255,255,255,0.2);
+  border-color: #ffc857;
+}
+
+.tree-remove-mandala-btn {
+  background: linear-gradient(135deg, #e74c3c, #c0392b);
+  color: white;
+  border: 2px solid #a93226;
+  border-radius: 4px;
+  padding: 0.6rem 0.8rem;
+  font-size: 1rem;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+}
+
+.tree-remove-mandala-btn:hover {
+  background: linear-gradient(135deg, #ff6b6b, #e74c3c);
+  border-color: #ff6b6b;
+  box-shadow: 0 0 8px rgba(231, 76, 60, 0.6);
+  transform: scale(1.1);
+}
+
+.tree-remove-mandala-btn:active {
+  transform: scale(0.95);
+}
+
+.tree-add-mandala-link-btn {
+  transition: all 0.2s ease;
+}
+
+.tree-add-mandala-link-btn:hover {
+  background: #2980b9 !important;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(52, 152, 219, 0.3);
+}
+
+

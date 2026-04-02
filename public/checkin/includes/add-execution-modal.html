@@ -1,0 +1,20 @@
+<div id="modal" class="modal" style="display:none;">
+  <div class="modal-inner">
+    <h3>➕ 実施項目を追加</h3>
+    <input type="hidden" id="modalParentId" value="">
+    <div style="display:flex;flex-direction:column;gap:0.5rem;margin-top:0.5rem;">
+      <label>タイトル <input id="newDetailTitle" class="tracker-input" /></label>
+      <label>アイコン <input id="itemIcon" class="tracker-input" placeholder="例: 📚"/></label>
+      <label>集計種別
+        <select id="aggregationType" class="tracker-input">
+          <option value="symbols">記号 (〇△✕)</option>
+        </select>
+      </label>
+      <label><input type="checkbox" id="trackerTargetCheckbox" checked> 習慣トラッカー対象</label>
+    </div>
+    <div style="display:flex;gap:0.5rem;margin-top:1rem;justify-content:flex-end;">
+      <button id="modalCancelBtn" class="btn">キャンセル</button>
+      <button id="modalSaveBtn" class="btn btn-primary">追加</button>
+    </div>
+  </div>
+</div>

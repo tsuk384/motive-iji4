@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>チャート階層表示</title>
+  <link rel="stylesheet" href="../../common/app-styles.css">
+  <link rel="stylesheet" href="../jibunfta-styles.css">
+  <style>
+    .chart-header {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      justify-content: space-between;
+      padding: 0 1.5rem;
+      margin: 1rem 0;
+      flex-wrap: wrap;
+    }
+    
+    .chart-header h2 {
+      margin: 0;
+      flex: 1;
+      min-width: 200px;
+    }
+    
+    .chart-header-actions {
+      display: flex;
+      gap: 0.8rem;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    
+    @media (max-width: 1024px) {
+      .chart-header {
+        padding: 0 1rem;
+      }
+    }
+    
+    @media (max-width: 768px) {
+      .chart-header {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 1rem;
+        padding: 0 0.75rem;
+      }
+      
+      .chart-header h2 {
+        margin: 0;
+        text-align: center;
+      }
+      
+      .chart-header-actions {
+        flex-direction: column;
+        gap: 0.6rem;
+      }
+      
+      .chart-header-actions a,
+      .chart-header-actions button {
+        width: 100%;
+        text-align: center;
+      }
+    }
+    
+    #filterPanel {
+      background: white;
+      border-radius: 10px;
+      padding: 1rem;
+      margin-bottom: 1rem;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    }
+    
+    .filter-controls {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+    
+    .filter-label {
+      font-weight: bold;
+      color: #333;
+      white-space: nowrap;
+    }
+    
+    @media (max-width: 768px) {
+      #filterPanel {
+        padding: 0.75rem;
+        margin-bottom: 1rem;
+      }
+      
+      .filter-controls {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 0.75rem;
+        align-items: stretch;
+      }
+      
+      .filter-label {
+        grid-column: 1 / -1;
+        text-align: center;
+      }
+      
+      .filter-btn {
+        width: 100%;
+      }
+    }
+    
+    .modern-tree {
+      padding: 1rem;
+    }
+    
+    @media (max-width: 768px) {
+      .modern-tree {
+        padding: 0.75rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div id="header-placeholder"></div>
+  
+  <div class="chart-header">
+    <h2>📂 チャート階層表示</h2>
+    <div class="chart-header-actions">
+      <!-- User switcher dropdown -->
+      <div class="user-switcher-container" style="min-width: 400px; max-width: 100%;">
+        <label for="userSwitcherSelect" style="display: block; font-size: 0.9rem; color: #666; margin-bottom: 0.25rem;">👤 ユーザー選択</label>
+        <select id="userSwitcherSelect" class="view-mode-toggle" style="width: 100%; min-width: 350px; max-width: 100%; background-color: #f5f5f5; color: #2c3e50; border: 2px solid #3498db; font-weight: 600; padding: 0.5rem; font-size: 0.9rem;">
+          <option value="" style="background-color: #ffffff; color: #2c3e50;">自分のチャート</option>
+        </select>
+      </div>
+      
+      <button id="privateModeToggle" class="view-mode-toggle" aria-pressed="false" title="プライベートモード：鍵マーク付きセルを隠す">
+        🔒 プライベートモード<span id="privateModeStatus" style="margin-left: 0.5rem; font-weight: bold;">ON</span>
+      </button>
+      
+      <!-- Share button -->
+      <button id="shareButton" class="view-mode-toggle" title="チャートを他のユーザーと共有" style="display: none;">🔗 共有</button>
+      
+      <a class="view-mode-toggle" href="../jibunfta.html">自分FTAへ戻る</a>
+      <a class="view-mode-toggle" href="CHART_TREE_GUIDE.md" target="_blank">使い方</a>
+    </div>
+  </div>
+  
+  <div class="controls">
+    <!-- フィルターパネル -->
+    <div id="filterPanel">
+      <div class="filter-controls">
+        <span class="filter-label">📊 表示フィルター:</span>
+        <button id="collapseAllBtn" class="filter-btn" title="すべての項目を折りたたむ">
+          ⊟ すべて折りたたむ
+        </button>
+        <button id="expandToMiddleBtn" class="filter-btn" title="中項目まで展開表示">
+          ⊞ 中項目まで展開
+        </button>
+        <button id="showTrackerOnlyBtn" class="filter-btn" title="トラッカー対象項目のみ表示">
+          📌 トラッカー対象のみ
+        </button>
+        <button id="resetFilterBtn" class="filter-btn" title="フィルターをリセット">
+          🔄 リセット
+        </button>
+      </div>
+    </div>
+  </div>
+  
+  <div id="emptyFtaWarning" style="display:none;"></div>
+  <div id="chart-tree-container" class="modern-tree"></div>
+  
+  <!-- Backlog section -->
+  <div id="backlog-section" style="margin-top: 2rem; padding: 1rem; border-top: 2px solid #ddd;">
+    <h2>バックログ（削除済み項目）</h2>
+    <div id="backlog-container" class="modern-tree" style="margin-top: 1rem;"></div>
+  </div>
+  
+  <!-- Context menu -->
+  <div id="context-menu" style="display:none;position:fixed;z-index:99999;background:white;border-radius:8px;padding:8px;box-shadow:0 6px 18px rgba(0,0,0,0.12);"></div>
+  <div id="modal-root"></div>
+  <div id="shareModal-placeholder"></div>
+  <script type="module" src="chart-tree.js"></script>
+</body>
+</html>

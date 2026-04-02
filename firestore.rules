@@ -1,0 +1,245 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // allowed_users コレクション: 認証済みユーザーは自分のドキュメントを読み取り可
+    match /allowed_users/{userId} {
+      // 本人のみ読み取り可能
+      allow get: if request.auth != null && request.auth.uid == userId;
+      
+      // adminはすべてのユーザー情報を読み取り可能
+      allow get: if request.auth != null
+        && get(/databases/$(database)/documents/allowed_users/$(request.auth.uid)).data.userSettings.role.admin == true;
+      
+      // clientManagerはclientとclientManagerの情報を読み取り可能
+      allow get: if request.auth != null && request.auth.uid != userId
+        && get(/databases/$(database)/documents/allowed_users/$(request.auth.uid)).data.userSettings.role.clientManager == true
+        && (
+          get(/databases/$(database)/documents/allowed_users/$(userId)).data.userSettings.role.client == true
+          || get(/databases/$(database)/documents/allowed_users/$(userId)).data.userSettings.role.clientManager == true
+        );
+      
+      // パートナーはアサインされたクライアント/クライアント管理者情報を読み取り可能（displayName, emailなど）
+      allow get: if request.auth != null && request.auth.uid != userId
+        && get(/databases/$(database)/documents/allowed_users/$(request.auth.uid)).data.userSettings.role.partner == true
+        && (
+          get(/databases/$(database)/documents/allowed_users/$(userId)).data.userSettings.role.client == true
+          || get(/databases/$(database)/documents/allowed_users/$(userId)).data.userSettings.role.clientManager == true
+        );
+      
+      // clientは共有されたパートナーの情報を読み取り可能（shared_data経由で確認）
+      allow get: if request.auth != null && request.auth.uid != userId
+        && get(/databases/$(database)/documents/allowed_users/$(request.auth.uid)).data.userSettings.role.client == true
+        && get(/databases/$(database)/documents/allowed_users/$(userId)).data.userSettings.role.partner == true
+        && exists(/databases/$(database)/documents/allowed_users/$(request.auth.uid)/shared_data/$(userId));
+      
+      // adminはすべてのユーザーのリストを取得可能
+      allow list: if request.auth != null
+        && get(/databases/$(database)/documents/allowed_users/$(request.auth.uid)).data.userSettings.role.admin == true;
+      
+      // clientManagerはリスト取得可能（ただし個別のget権限により制限される）
+      allow list: if request.auth != null
+        && get(/databases/$(database)/documents/allowed_users/$(request.auth.uid)).data.userSettings.role.clientManager == true;
+      
+      // partnerはリスト取得可能（ただし個別のget権限により制限される）
+      allow list: if request.auth != null
+        && get(/databases/$(database)/documents/allowed_users/$(request.auth.uid)).data.userSettings.role.partner == true;
+      
+      // clientはリスト取得可能（ただし個別のget権限により制限される）
+      allow list: if request.auth != null
+        && get(/databases/$(database)/documents/allowed_users/$(request.auth.uid)).data.userSettings.role.client == true;
+
+      // 本人は自分のドキュメントを作成・更新可能（ロール情報は変更可能）
+      allow create, update: if request.auth != null && request.auth.uid == userId;
+
+      // 管理者も create/update 可能（ユーザー管理用）
+      allow create, update: if request.auth != null
+        && get(/databases/$(database)/documents/allowed_users/$(request.auth.uid)).data.userSettings.role.admin == true;
+
+      // 明示的に delete は禁止
+      allow delete: if false;
+    }
+
+    // allowed_users/{uid}/mChart - mandala chart data
+    match /allowed_users/{uid}/mChart/{document=**} {
+      // 本人は読み書き可能
+      allow read, write: if request.auth != null && request.auth.uid == uid;
+      
+      // clientManager: すべてのクライアント情報を読み取り可能
+      // 変更: 他のクライアント管理者のデータも閲覧できるように、ターゲットが client または clientManager の場合を許可
+      allow read: if request.auth != null && uid != request.auth.uid
+        && get(/databases/$(database)/documents/allowed_users/$(request.auth.uid)).data.userSettings.role.clientManager == true
+        && (
+          get(/databases/$(database)/documents/allowed_users/$(uid)).data.userSettings.role.client == true
+          || get(/databases/$(database)/documents/allowed_users/$(uid)).data.userSettings.role.clientManager == true
+        );
+      
+      // partner: アサインされたクライアント情報のみ読み取り可能
+      allow read: if request.auth != null && uid != request.auth.uid
+        && get(/databases/$(database)/documents/allowed_users/$(request.auth.uid)).data.userSettings.role.partner == true
+        && get(/databases/$(database)/documents/allowed_users/$(uid)).data.userSettings.role.client == true;
+      
+      // partner: アサインされたクライアント管理者のチャートを読み取り可能
+      allow read: if request.auth != null && uid != request.auth.uid
+        && get(/databases/$(database)/documents/allowed_users/$(request.auth.uid)).data.userSettings.role.partner == true
+        && get(/databases/$(database)/documents/allowed_users/$(uid)).data.userSettings.role.clientManager == true;
+      
+      // admin: すべての情報を読み書き可能
+      allow read, write: if request.auth != null && uid != request.auth.uid
+        && get(/databases/$(database)/documents/allowed_users/$(request.auth.uid)).data.userSettings.role.admin == true;
+      
+      // shared_data に自分の uid がある場合、mChart を読み取り可能（共有された FTA データ）
+      allow read: if request.auth != null && uid != request.auth.uid
+        && get(/databases/$(database)/documents/allowed_users/$(uid)/shared_data/$(request.auth.uid)).data != null;
+    }
+
+    // shared_data: 共有されたデータへのアクセスを許可
+    // allowed_users/{uid}/shared_data/{fromUid} - 共有元ユーザーのデータ
+    match /allowed_users/{uid}/shared_data/{document=**} {
+      allow read: if request.auth != null && request.auth.uid == uid;
+      allow write: if request.auth != null && request.auth.uid != uid;
+      allow delete: if request.auth != null && request.auth.uid == uid;
+    }
+
+    // userSettings: ユーザー設定（トラッカーの設定など）
+    // allowed_users/{uid}/userSettings/{document=**}
+    match /allowed_users/{uid}/userSettings/{document=**} {
+      // 本人は読み書き可能
+      allow read, write: if request.auth != null && request.auth.uid == uid;
+      
+      // 管理者も読み書き可能（ユーザー管理用）
+      allow read, write: if request.auth != null
+        && get(/databases/$(database)/documents/allowed_users/$(request.auth.uid)).data.userSettings.role.admin == true;
+    }
+
+    // baselines: マンダラチャートのバージョン管理
+    // allowed_users/{uid}/baselines/{document=**}
+    match /allowed_users/{uid}/baselines/{document=**} {
+      // 本人は読み書き可能
+      allow read, write: if request.auth != null && request.auth.uid == uid;
+      
+      // 管理者も読み書き可能（ユーザー管理用）
+      allow read, write: if request.auth != null
+        && get(/databases/$(database)/documents/allowed_users/$(request.auth.uid)).data.userSettings.role.admin == true;
+    }
+
+    // habits: トラッキング結果データ
+    // allowed_users/{uid}/habits/{date}
+    match /allowed_users/{uid}/habits/{document=**} {
+      // 本人は読み書き可能
+      allow read, write: if request.auth != null && request.auth.uid == uid;
+      
+      // 管理者は全ユーザーのトラッキングデータを読み書き可能
+      allow read, write: if request.auth != null
+        && get(/databases/$(database)/documents/allowed_users/$(request.auth.uid)).data.userSettings.role.admin == true;
+      
+      // パートナーはアサインされたクライアントのトラッキングデータを読み書き可能
+      allow read, write: if request.auth != null && uid != request.auth.uid
+        && get(/databases/$(database)/documents/allowed_users/$(request.auth.uid)).data.userSettings.role.partner == true
+        && get(/databases/$(database)/documents/allowed_users/$(uid)).data.userSettings.role.client == true;
+      
+      // partner: アサインされたクライアント管理者のトラッキングデータを読み取り専用
+      allow read: if request.auth != null && uid != request.auth.uid
+        && get(/databases/$(database)/documents/allowed_users/$(request.auth.uid)).data.userSettings.role.partner == true
+        && get(/databases/$(database)/documents/allowed_users/$(uid)).data.userSettings.role.clientManager == true;
+    }
+
+    // sent_shares: パートナーが管理するクライアントのリスト
+    // allowed_users/{uid}/sent_shares/{targetUid}
+    match /allowed_users/{uid}/sent_shares/{document=**} {
+      // 本人は読み書き可能
+      allow read, write: if request.auth != null && request.auth.uid == uid;
+      // 管理者も読み書き可能
+      allow read, write: if request.auth != null
+        && get(/databases/$(database)/documents/allowed_users/$(request.auth.uid)).data.userSettings.role.admin == true;
+    }
+
+    // backlog: 削除されたアイテムのバックログ
+    // allowed_users/{uid}/backlog/{document=**}
+    match /allowed_users/{uid}/backlog/{document=**} {
+      // 本人は読み書き可能
+      allow read, write: if request.auth != null && request.auth.uid == uid;
+      
+      // 管理者も読み書き可能（ユーザー管理用）
+      allow read, write: if request.auth != null
+        && get(/databases/$(database)/documents/allowed_users/$(request.auth.uid)).data.userSettings.role.admin == true;
+      
+      // clientManager: クライアント管理者は割り当てられたクライアントのバックログを読み書き可能
+      allow read, write: if request.auth != null && uid != request.auth.uid
+        && get(/databases/$(database)/documents/allowed_users/$(request.auth.uid)).data.userSettings.role.clientManager == true
+        && (
+          get(/databases/$(database)/documents/allowed_users/$(uid)).data.userSettings.role.client == true
+          || get(/databases/$(database)/documents/allowed_users/$(uid)).data.userSettings.role.clientManager == true
+        );
+      
+      // partner: アサインされたクライアントのバックログを読み書き可能
+      allow read, write: if request.auth != null && uid != request.auth.uid
+        && get(/databases/$(database)/documents/allowed_users/$(request.auth.uid)).data.userSettings.role.partner == true
+        && get(/databases/$(database)/documents/allowed_users/$(uid)).data.userSettings.role.client == true;
+      
+      // partner: アサインされたクライアント管理者のバックログを読み取り専用
+      allow read: if request.auth != null && uid != request.auth.uid
+        && get(/databases/$(database)/documents/allowed_users/$(request.auth.uid)).data.userSettings.role.partner == true
+        && get(/databases/$(database)/documents/allowed_users/$(uid)).data.userSettings.role.clientManager == true;
+    }
+
+    // tracker: 習慣トラッカーデータ
+    match /tracker/{document=**} {
+      // 読み取り：認証済みユーザーのみ（全員が読める）
+      allow read: if request.auth != null;
+      
+      // 書き込み：クライアント本人またはadminのみ
+      allow write: if request.auth != null && (
+        // クライアント本人が自分のデータを編集
+        (request.resource.data.uid == request.auth.uid
+          && get(/databases/$(database)/documents/allowed_users/$(request.auth.uid)).data.userSettings.role.client == true)
+        // adminは全トラッカーデータを編集可能
+        || get(/databases/$(database)/documents/allowed_users/$(request.auth.uid)).data.userSettings.role.admin == true
+      );
+    }
+
+    match /habits/{document=**} {
+      allow read: if request.auth != null;
+    }
+
+    // access_requests: 認証ユーザーは自分のアクセスリクエストを作成できる
+    match /access_requests/{reqId} {
+      // 作成は認証ユーザーかつ uid が一致し、status は 'pending' に固定
+      allow create: if request.auth != null
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.status == 'pending'
+        && (request.resource.data.requestedRole == 'client' || request.resource.data.requestedRole == 'partner' || request.resource.data.requestedRole == 'clientManager');
+
+      // 読み取りと一覧：管理者のみ + 認証ユーザーは自分のリクエストを読み取り可能
+      allow get: if request.auth != null
+        && (exists(/databases/$(database)/documents/allowed_users/$(request.auth.uid))
+          || resource.data.uid == request.auth.uid);
+      
+      allow list: if request.auth != null;
+
+      // 更新は管理者のみ許可
+      allow update: if request.auth != null
+        && get(/databases/$(database)/documents/allowed_users/$(request.auth.uid)).data.userSettings.role.admin == true;
+      // 削除は禁止
+      allow delete: if false;
+    }
+
+    
+
+    // admin_notifications: Functions が作成する管理用通知。管理ユーザーのみ読み取り可能。
+    match /admin_notifications/{noteId} {
+      // Functions はサーバー側のサービスアカウントで書き込むため write を許可
+      allow create: if request.auth == null; // server SDK (admin) does not use request.auth
+
+      // 管理者のみ読み取り可能
+      allow get, list: if request.auth != null
+        && exists(/databases/$(database)/documents/allowed_users/$(request.auth.uid));
+
+      allow update, delete: if false;
+    }
+
+    // デフォルトでは他のドキュメントへのアクセスを禁止
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

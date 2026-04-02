@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>マッチング管理 | Checkin App</title>
+    <link rel="stylesheet" href="matching.css">
+    <link rel="stylesheet" href="../common/app-styles.css">
+</head>
+<body>
+    <div id="header-placeholder"></div>
+
+    <div class="container">
+        <div class="page-header">
+            <h1>パートナー・クライアント マッチング管理</h1>
+            <div class="access-warning">
+                ⚠️ このページは管理者のみがアクセスできます。パートナーとクライアントのマッチング（アサイン）を管理します。
+            </div>
+        </div>
+
+        <div id="no-access-container"></div>
+        <div id="content-container" style="display:none;">
+            <div id="success-message-container"></div>
+            <div id="error-message-container"></div>
+
+            <div class="matching-layout">
+                <!-- パートナーパネル -->
+                <div class="panel">
+                    <div class="panel-header">👥 パートナー一覧</div>
+                    <div class="search-box">
+                        <input 
+                            type="text" 
+                            id="partner-search" 
+                            placeholder="パートナー名で検索..."
+                        >
+                    </div>
+                    <div id="partners-container" class="panel-content">
+                        <div class="loading">
+                            <div class="spinner"></div>
+                            読み込み中...
+                        </div>
+                    </div>
+                </div>
+
+                <!-- クライアントパネル -->
+                <div class="panel">
+                    <div class="panel-header clients">👤 クライアント一覧</div>
+                    <div class="search-box">
+                        <input 
+                            type="text" 
+                            id="client-search" 
+                            placeholder="クライアント名で検索..."
+                        >
+                    </div>
+                    <div id="clients-container" class="panel-content">
+                        <div class="loading">
+                            <div class="spinner"></div>
+                            読み込み中...
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 詳細パネル -->
+                <div id="details-container" class="panel"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- アサイン追加モーダル（パートナー向け） -->
+    <div id="assign-client-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>クライアントをアサイン</h2>
+            </div>
+            <div class="modal-body">
+                <div id="modal-message"></div>
+                <div class="form-group">
+                    <label for="select-client">クライアントを選択:</label>
+                    <select id="select-client" required>
+                        <option value="">-- 選択してください --</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="assignment-step">アサインメントステップ (オプション):</label>
+                    <input 
+                        type="text" 
+                        id="assignment-step" 
+                        placeholder="例: 初期面談待ち、マッチング確認中 など"
+                    >
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeAssignClientModal()">キャンセル</button>
+                <button class="btn btn-primary" onclick="confirmAssignClient()">アサイン</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- パートナーアサインモーダル（クライアント用） -->
+    <div id="assign-partner-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>パートナーをアサイン</h2>
+            </div>
+            <div class="modal-body">
+                <div id="modal-partner-message"></div>
+                <div class="form-group">
+                    <label for="select-partner">パートナーを選択:</label>
+                    <select id="select-partner" required>
+                        <option value="">-- 選択してください --</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="assignment-step-partner">アサインメントステップ (オプション):</label>
+                    <input 
+                        type="text" 
+                        id="assignment-step-partner" 
+                        placeholder="例: 初期面談待ち、マッチング確認中 など"
+                    >
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeAssignPartnerModal()">キャンセル</button>
+                <button class="btn btn-primary" onclick="confirmAssignPartner()">アサイン</button>
+            </div>
+        </div>
+    </div>
+
+    <script type="module">
+        import HeaderLoader from '../common/header-loader.js';
+        window.HeaderLoader = HeaderLoader;
+    </script>
+    <script type="module" src="matching.js"></script>
+</body>
+</html>

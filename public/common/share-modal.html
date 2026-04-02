@@ -1,0 +1,67 @@
+<link rel="stylesheet" href="/common/share-modal.css">
+
+<!-- Share Modal -->
+<div id="shareModal" class="modal-overlay" style="display: none;">
+  <div class="modal-container">
+    <div class="modal-header">
+      <h2>📤 データを共有</h2>
+      <span class="modal-close" onclick="closeShareModal()">&times;</span>
+    </div>
+    <div class="modal-body">
+      <p style="margin-bottom: 1rem; color: #555;">
+        このトラッカーデータを他のユーザーと共有できます。
+      </p>
+      
+      <!-- 自分が受け取ったシェア（他人からのデータ） -->
+      <div id="receivedShareSection" style="margin-bottom: 1.5rem; padding: 1rem; background: #f0f7ff; border-left: 4px solid #3498db; border-radius: 4px;">
+        <h4 style="margin: 0 0 0.75rem 0; color: #3498db;">📥 自分が確認できる相手</h4>
+        <div id="receivedShareList" style="display: flex; flex-direction: column; gap: 0.75rem;">
+          <div style="padding: 0.75rem; text-align: center; color: #666; font-size: 0.9rem;">
+            今のところ、データを共有してくれたユーザーはいません
+          </div>
+        </div>
+      </div>
+      
+      <!-- 自分がシェアした相手 -->
+      <div id="sentShareSection" style="margin-bottom: 1.5rem; padding: 1rem; background: #f0fff4; border-left: 4px solid #27ae60; border-radius: 4px;">
+        <h4 style="margin: 0 0 0.75rem 0; color: #27ae60;">✅ 自分の情報が表示可能な相手</h4>
+        <div id="sentShareList" style="display: flex; flex-direction: column; gap: 0.75rem;">
+          <!-- 自分がシェアした相手が表示される -->
+          <div style="padding: 0.75rem; text-align: center; color: #666; font-size: 0.9rem;">
+            まだ誰ともデータを共有していません
+          </div>
+        </div>
+      </div>
+
+      <!-- シェア候補パネル -->
+      <div id="sentShareCandidateSection" style="margin-bottom: 1.5rem; padding: 1rem; background: #fff9f0; border-left: 4px solid #f39c12; border-radius: 4px;">
+        <h4 style="margin: 0 0 0.75rem 0; color: #f39c12;">➕ シェア可能なユーザー</h4>
+        <div id="shareUserListContainer" style="border: 1px solid #ffe0b2; border-radius: 4px; padding: 1rem; max-height: 400px; overflow-y: auto; background: #fffbf5; margin-bottom: 1rem;">
+          <div id="shareUserList" style="display: flex; flex-direction: column; gap: 0.5rem;">
+            <div style="padding: 1rem; text-align: center; color: #999;">
+              ユーザー一覧を読み込み中...
+            </div>
+          </div>
+        </div>
+
+        <div id="shareSelectedUsers" style="margin-bottom: 1rem; padding: 0.75rem; background: #fffaf0; border: 1px solid #ffe0b2; border-radius: 4px; min-height: 40px;">
+          <strong style="color: #f39c12;">選択中：</strong>
+          <div id="selectedUsersList" style="margin-top: 0.5rem; display: flex; flex-wrap: wrap; gap: 0.5rem;">
+            <span style="color: #999; font-size: 0.9rem;">ユーザーを選択してください</span>
+          </div>
+        </div>
+
+        <div style="background: #fff3e0; border: 1px solid #ffe0b2; border-radius: 4px; padding: 0.75rem;">
+          <strong style="color: #f39c12;">📝 注意：</strong>
+          <ul style="margin: 0.5rem 0 0 0; padding-left: 1.5rem; font-size: 0.9rem;">
+            <li>共有されたユーザーはあなたのトラッカーデータを閲覧できます（編集はできません）</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button id="shareConfirmBtn" class="btn-primary" style="background: #27ae60; color: white;">共有</button>
+      <button onclick="closeShareModal()" class="btn-secondary" style="background: #95a5a6; color: white;">キャンセル</button>
+    </div>
+  </div>
+</div>

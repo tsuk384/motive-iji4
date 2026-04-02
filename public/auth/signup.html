@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>🔐 サインアップ | Checkin App</title>
+  <link rel="stylesheet" href="../common/app-styles.css">
+  <link rel="stylesheet" href="signup-styles.css">
+</head>
+<body>
+  <div class="auth-container">
+    <div class="auth-card">
+      <div class="auth-header">
+        <h1>アカウントを作成</h1>
+        <p class="note">Google / Microsoftでサインアップしてください。</p>
+      </div>
+
+      <div id="error" class="error"></div>
+      <div id="message" class="note" style="display:none;"></div>
+
+      <div id="approval-waiting" class="approval-waiting">
+        <div class="spinner"></div>
+        <h2>サインアップ申請が送信されました</h2>
+        <div class="status-message">
+          <p><strong>管理者の承認をお待ちください。</strong></p>
+          <p>ご提供いただいた情報は確認中です。</p>
+          <p>承認されると、メールアドレスにご連絡いたします。</p>
+        </div>
+        <p class="note" style="margin-top:2rem;"><a href="auth.html" onclick="sessionStorage.setItem('auth_return_url', 'auth.html')">ログインページに戻る</a></p>
+      </div>
+
+      <div id="signup-form" class="signup-form">
+      <div class="form-group">
+        <label><input id="tos-checkbox" type="checkbox"> <a href="terms-of-service.html" target="_blank" style="color:#4285F4; text-decoration:underline;">利用規約</a>に同意します。</label>
+      </div>
+
+      <div class="form-group">
+        <label><input id="privacy-checkbox" type="checkbox"> <a href="privacy-policy.html" target="_blank" style="color:#4285F4; text-decoration:underline;">プライバシーポリシー</a>に同意します。</label>
+      </div>
+
+      <div class="form-group">
+        <label>アカウントの種類</label>
+        <label><input type="radio" name="role" value="client" id="role-client" checked> クライアント</label>
+        <label><input type="radio" name="role" value="partner" id="role-partner"> パートナー</label>
+        <label><input type="radio" name="role" value="clientManager" id="role-clientManager"> クライアント管理者</label>
+      </div>
+
+      <div class="divider">
+        <span>ソーシャルアカウントで登録</span>
+      </div>
+
+      <div class="social-row">
+        <button id="google-signup-btn" class="secondary">Googleで登録</button>
+        <button id="microsoft-signup-btn" class="secondary">Microsoftで登録</button>
+      </div>
+
+      <div class="divider">
+        <span>メール/パスワードで登録</span>
+      </div>
+
+      <form id="email-signup-form" class="email-form">
+        <div class="form-group">
+          <label for="display-name-input">名前</label>
+          <input id="display-name-input" type="text" placeholder="例: 田中太郎" required>
+        </div>
+
+        <div class="form-group">
+          <label for="email-input">メールアドレス</label>
+          <input id="email-input" type="email" placeholder="example@example.com" autocomplete="email" required>
+        </div>
+
+        <div class="form-group">
+          <label for="password-input">パスワード</label>
+          <input id="password-input" type="password" placeholder="6文字以上" autocomplete="new-password" required>
+        </div>
+
+        <div class="form-group">
+          <label for="confirm-password-input">パスワード（確認）</label>
+          <input id="confirm-password-input" type="password" placeholder="パスワードを再入力" autocomplete="new-password" required>
+        </div>
+
+        <button type="submit" class="primary" style="width: 100%;">メールアドレスで登録</button>
+      </form>
+
+      <p class="note">サインアップ後、管理者がアカウントを許可する必要がある場合があります。アクセスリクエストを送信しますので、管理者の承認後にログイン可能になります。</p>
+
+      <p class="note"><a href="auth.html" class="login-link" onclick="sessionStorage.setItem('auth_return_url', 'auth.html')">既にアカウントを持っている / ログインに戻る</a></p>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="signup.js"></script>
+</body>
+</html>

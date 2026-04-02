@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>🔐 ログイン | Checkin App</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📝</text></svg>">
+  <link rel="stylesheet" href="../common/app-styles.css">
+  <link rel="stylesheet" href="auth-styles.css">
+</head>
+<body>
+  <div class="auth-container">
+    <div class="auth-card">
+      <div class="auth-header">
+        <h1>🔐</h1>
+        <h1>ログインが必要です</h1>
+        <p>ログイン方法を選択してください</p>
+      </div>
+
+      <div id="error-message" class="error-message"></div>
+
+      <div class="divider">
+        <span>ソーシャルアカウント</span>
+      </div>
+
+      <button id="google-login-btn" class="login-btn">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2z"></path>
+          <path d="M12 4v16M4 12h16"></path>
+        </svg>
+        Google でログイン
+      </button>
+
+      <button id="microsoft-login-btn" class="login-btn" style="background: linear-gradient(90deg,#00A4EF,#004577); margin-top: 0.75rem;">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <rect x="3" y="3" width="8" height="8"></rect>
+          <rect x="13" y="3" width="8" height="8"></rect>
+          <rect x="3" y="13" width="8" height="8"></rect>
+          <rect x="13" y="13" width="8" height="8"></rect>
+        </svg>
+        Microsoft 365 でログイン
+      </button>
+
+      <div class="divider">
+        <span>メール/パスワード</span>
+      </div>
+
+      <form id="email-login-form" class="email-form">
+        <div class="form-group">
+          <label for="email-login-input">メールアドレス</label>
+          <input id="email-login-input" type="email" placeholder="example@example.com" autocomplete="email" required>
+        </div>
+
+        <div class="form-group">
+          <label for="password-login-input">パスワード</label>
+          <input id="password-login-input" type="password" placeholder="パスワード" autocomplete="current-password" required>
+          <a id="forgot-password-link" href="#" class="forgot-password-link">パスワードを忘れた？</a>
+        </div>
+
+        <button type="submit">ログイン</button>
+      </form>
+
+      <div id="loading" class="loading">
+        <div class="spinner"></div>
+        <p>ログイン処理中...</p>
+      </div>
+
+      <div id="pending-approval" class="loading" style="display:none; margin-top:1.25rem;">
+        <div class="spinner"></div>
+        <p id="pending-message">アカウントは承認待ちです。管理者の承認をお待ちください。</p>
+        <p id="pending-email" style="color:var(--text-primary); font-weight:600; margin-top:0.5rem;"></p>
+        <div style="display:flex; gap:0.5rem; justify-content:center; margin-top:1rem;">
+          <button id="refresh-pending-btn" class="login-btn" style="width:auto; padding:0.5rem 1rem;">更新確認</button>
+          <button id="signout-pending-btn" class="login-btn" style="width:auto; padding:0.5rem 1rem; background:transparent; color:var(--text-primary); border:1px solid var(--border-light);">サインアウト</button>
+        </div>
+      </div>
+
+      <div class="auth-footer">
+        <p>📝 Checkin App</p>
+        <p>このアプリを使用するには許可されたアカウントが必要です</p>
+        <p><a href="signup.html">アカウントを作成する（サインアップ）</a></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- パスワードリセットモーダル -->
+  <div id="password-reset-modal" class="modal-overlay">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2>パスワードをリセット</h2>
+        <button id="close-reset-modal-btn" class="close-btn">×</button>
+      </div>
+      
+      <form id="password-reset-form" class="email-form">
+        <div class="form-group">
+          <label for="reset-email-input">メールアドレス</label>
+          <p class="form-hint">登録されているメールアドレスを入力してください。パスワードリセット用のメールが送信されます。</p>
+          <input id="reset-email-input" type="email" placeholder="example@example.com" autocomplete="email" required>
+        </div>
+        
+        <button type="submit">リセットメールを送信</button>
+        <button type="button" id="cancel-reset-btn" class="secondary-btn" onclick="authModule.closePasswordResetModal()">キャンセル</button>
+      </form>
+    </div>
+  </div>
+
+  <script type="module" src="auth.js"></script>
+</body>
+</html>

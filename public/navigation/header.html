@@ -1,0 +1,29 @@
+<!-- Navigation Header Component -->
+<header class="header">
+  <div class="header-content">
+    <div class="header-left">
+      <a href="/index.html" class="logo"><img src="/navigation/motivreservation-logo-horizontal-20251222.png" alt="jibunFTA Logo" class="logo-img" style="height: 40px; width: auto;"></a>
+      <div class="hamburger" id="hamburger">
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+      <nav class="nav-menu" id="nav-menu">
+        <a href="/checkin/tracker.html" data-page="tracker">📈 習慣トラッカー</a>
+        <a href="/jibunfta/jibunfta.html" data-page="jibunfta">🧩 自分FTA</a>
+        <a href="/jibunfta/chart-tree/chart-tree.html" data-page="chart-tree">🗂 チャート階層表示</a>
+        <a href="/admin/matching.html" id="admin-matching-link" data-page="matching" style="display:none;">📌 マッチング管理</a>
+        <a href="/admin/approvals.html" id="admin-approvals-link" data-page="approvals" style="display:none;">✅ 承認管理</a>
+      </nav>
+    </div>
+    <!-- ユーザー情報 / ログイン状態表示（ログイン・ログアウトボタン） -->
+    <div class="header-right">
+      <div class="user-info">
+        <span id="user-status" class="user-name user-status" aria-hidden="true"></span>
+        <!-- login-btn / logout-btn は global firebase utils や各ページのスクリプトで制御されます -->
+        <button id="login-btn" class="btn header-btn" style="display:none;">ログイン</button>
+        <button id="logout-btn" class="btn header-btn btn-danger" style="display:none;">ログアウト</button>
+      </div>
+    </div>
+  </div>
+</header>

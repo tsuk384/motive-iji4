@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Allowed Users Role Migration</title>
+  <link rel="stylesheet" href="../common/app-styles.css">
+  <style>
+    body { padding: 1rem; font-family: system-ui, -apple-system, Segoe UI, Roboto, "Hiragino Kaku Gothic ProN", "Yu Gothic", Meiryo, sans-serif; }
+    .actions { margin: 1rem 0; }
+    pre { background:#f6f8fa; padding: 1rem; border-radius:6px; max-height:400px; overflow:auto; }
+    button { margin-right:0.5rem; }
+  </style>
+</head>
+<body>
+  <h1>allowed_users ロール移行ツール</h1>
+  <p>管理者でログインして実行してください。まずは <strong>ドライラン</strong> で差分を確認し、その後本番実行します。</p>
+
+  <div class="actions">
+    <button id="btn-init" class="btn">初期化 &amp; チェック</button>
+    <button id="btn-dry" class="btn" disabled>ドライラン（変更なし）</button>
+    <button id="btn-run" class="btn btn-danger" disabled>本番実行（書き込み）</button>
+  </div>
+
+  <div>
+    <strong>ログ出力:</strong>
+    <pre id="log">未実行</pre>
+  </div>
+
+  <script type="module" src="migrate_roles.js"></script>
+</body>
+</html>

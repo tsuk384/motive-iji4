@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>📝 チェックイン | Checkin App</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📝</text></svg>">
+  <link rel="stylesheet" href="common/app-styles.css">
+  <style>
+    .main-buttons {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      justify-content: center;
+      margin-top: 24px;
+    }
+    .main-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #2196f3;
+      color: #fff;
+      border: none;
+      border-radius: 14px;
+      padding: 18px 16px;
+      font-size: 1.1rem;
+      font-weight: 500;
+      text-decoration: none;
+      box-shadow: 0 2px 8px rgba(33,150,243,0.08);
+      transition: background 0.2s;
+      margin: 0;
+    }
+    .main-btn:hover {
+      background: #1976d2;
+    }
+    
+    .main-btn.full-width {
+      grid-column: 1 / -1;
+    }
+    
+    @media (max-width: 768px) {
+      .main-buttons {
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+        margin-top: 20px;
+      }
+      .main-btn {
+        padding: 14px 12px;
+        font-size: 1rem;
+      }
+    }
+    
+    @media (max-width: 400px) {
+      .main-buttons {
+        grid-template-columns: 1fr;
+        gap: 10px;
+        margin-top: 16px;
+      }
+      .main-btn {
+        padding: 12px 10px;
+        font-size: 0.9rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- 共通ヘッダーの読み込み -->
+  <div id="header-placeholder"></div>
+
+  <div class="container">
+
+    <!-- ローディング表示 -->
+    <div id="loading-spinner" style="display: flex; justify-content: center; align-items: center; min-height: 60vh;">
+      <div style="text-align: center;">
+        <div style="font-size: 2rem; margin-bottom: 1rem;">⏳</div>
+        <p style="color: #7f8c8d; font-size: 0.95rem;">読み込み中...</p>
+      </div>
+    </div>
+
+    <!-- Login UI moved to `auth/auth.html`. Header shows login/logout as needed. -->
+    <div style="display:none;" aria-hidden="true"><!-- placeholder for system messages -->
+      <p id="system-message" style="color: #e74c3c; margin-bottom: 1rem;"></p>
+    </div>
+
+    <div class="card" id="main-card" style="display:none;">
+      <div class="card-header">
+        <h2 id="current-user">こんにちは<br>ゲストさん</h2>
+      </div>
+      <div class="card-content">
+        <div class="section">
+          <!-- ボタングループ -->
+          <div class="main-buttons">
+            <a href="checkin/tracker.html" class="main-btn">
+              <span>📝 習慣トラッカーへ</span>
+            </a>
+            <a href="jibunfta/jibunfta.html" class="main-btn">
+              <span>🧩 自分FTAへ</span>
+            </a>
+            <a href="jibunfta/chart-tree/chart-tree.html" class="main-btn full-width">
+              <span>🗂 チャート階層表示へ</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script type="module">
+    // 共通ヘッダーのロード
+    import HeaderLoader from './common/header-loader.js';
+    import authManager, { initializeAuth, signInWithGoogle, signOut, onAuthStateChange } from './common/auth-manager.js';
+
+    // ヘッダーを読み込み
+    await HeaderLoader.loadHeader('#header-placeholder');
+
+    // 認証・UI初期化（adminリンク・ユーザー表示も一元管理）
+    await initializeAuth((message, data) => {
+      // ログ出力（必要なら画面にも表示可能）
+      console.log('[AuthManager]', message, data);
+    });
+
+    // ログイン状態を監視してUI制御
+    onAuthStateChange((authInfo) => {
+      console.log('[index.html] Auth state changed:', authInfo);
+      console.log('[index.html] Auth type:', authInfo?.type);
+      
+      if (authInfo?.type === 'authorized') {
+        // ユーザーがログイン状態
+        console.log('[index.html] User authorized, showing main card');
+        
+        // ローディング表示を非表示
+        const loadingSpinner = document.getElementById('loading-spinner');
+        if (loadingSpinner) loadingSpinner.style.display = 'none';
+        
+        const mainCard = document.getElementById('main-card');
+        if (mainCard) {
+          mainCard.style.display = 'block';
+          console.log('[index.html] Main card displayed');
+        } else {
+          console.error('[index.html] main-card element not found!');
+        }
+        
+        const currentUserEl = document.getElementById('current-user');
+        if (currentUserEl) {
+          if (authInfo.displayName) {
+            currentUserEl.innerHTML = `こんにちは<br>${authInfo.displayName}さん`;
+          } else if (authInfo.email) {
+            currentUserEl.innerHTML = `こんにちは<br>${authInfo.email}さん`;
+          } else {
+            currentUserEl.textContent = `こんにちは<br>ユーザーさん`;
+          }
+          console.log('[index.html] User info updated');
+        } else {
+          console.error('[index.html] current-user element not found!');
+        }
+      } else if (authInfo?.type === 'signed_out') {
+        console.log('[index.html] ユーザーがログアウト状態です。auth.htmlへリダイレクト');
+        window.location.href = '/auth/auth.html';
+      } else if (authInfo?.type === 'unauthorized') {
+        console.log('[index.html] ユーザーが未承認です。auth.htmlへリダイレクト');
+        window.location.href = '/auth/auth.html';
+      } else {
+        console.warn('[index.html] Unknown auth state:', authInfo);
+      }
+    });
+  </script>
+</body>
+</html>

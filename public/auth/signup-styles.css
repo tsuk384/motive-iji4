@@ -1,0 +1,29 @@
+.auth-container { display:flex; justify-content:center; align-items:center; min-height:100vh; padding:1rem; }
+.auth-card { background:var(--bg-card); border-radius:16px; box-shadow:var(--shadow-medium); padding:2.5rem 2rem; max-width:480px; width:100%; }
+.auth-header h1{ margin:0 0 0.5rem 0; }
+.form-group { margin-bottom:1rem; text-align:left; }
+label { display:block; margin-bottom:0.25rem; color:var(--text-secondary); }
+input[type="email"], input[type="password"], input[type="text"] { width:100%; padding:0.75rem; border-radius:8px; border:1px solid var(--border-light); box-sizing:border-box; }
+input:focus { outline:none; border-color:var(--accent-primary); box-shadow:0 0 0 3px rgba(66, 133, 244, 0.1); }
+.primary { background:linear-gradient(135deg,#4285F4,#1F80E0); color:#fff; border:none; padding:0.9rem 1rem; border-radius:8px; width:100%; font-weight:600; cursor:pointer; transition:all 0.3s ease; }
+.primary:hover { transform:translateY(-2px); box-shadow:0 8px 20px rgba(66, 133, 244, 0.4); }
+.secondary { background:#f3f3f3; border:1px solid var(--border-light); padding:0.8rem; border-radius:8px; width:100%; cursor:pointer; transition:all 0.3s; }
+.secondary:hover { background:#e8e8e8; }
+.social-row { display:grid; grid-template-columns:1fr 1fr; gap:0.75rem; margin-top:0.75rem; }
+.email-form { margin-top:1rem; }
+.divider { display:flex; align-items:center; gap:1rem; margin:1.5rem 0; color:var(--text-secondary); font-size:0.85rem; }
+.divider::before, .divider::after { content:""; flex:1; height:1px; background:var(--border-light); }
+.note { margin-top:1rem; color:var(--text-secondary); font-size:0.9rem; }
+.error { color:var(--accent-danger); margin-bottom:0.75rem; display:none; }
+.error.show { display:block; }
+.signup-form { display:block; }
+.signup-form.hidden { display:none; }
+.approval-waiting { display:none; text-align:center; padding:1rem 0; }
+.approval-waiting.show { display:block; }
+.approval-waiting h2 { margin:1rem 0 0.5rem 0; color:var(--text-primary); }
+.approval-waiting .spinner { width:60px; height:60px; margin:2rem auto 1.5rem; border:4px solid var(--border-light); border-top:4px solid #4285F4; border-radius:50%; animation:spin 1s linear infinite; }
+@keyframes spin { 0% { transform:rotate(0deg); } 100% { transform:rotate(360deg); } }
+.approval-waiting .status-message { color:var(--text-secondary); line-height:1.6; margin:1rem 0; }
+.approval-waiting .status-message strong { color:var(--text-primary); }
+.login-link { font-size:1.15rem; font-weight:600; color:#4285F4; display:inline-block; padding:0.5rem 1rem; background:#e8f0ff; border-radius:6px; text-decoration:none; transition:all 0.3s ease; }
+.login-link:hover { background:#d0e0ff; transform:translateY(-2px); }

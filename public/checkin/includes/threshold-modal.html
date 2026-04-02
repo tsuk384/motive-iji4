@@ -1,0 +1,33 @@
+<div id="thresholdModal" class="modal" style="display:none;">
+  <div class="modal-inner">
+    <h3 id="thresholdTitle">しきい値設定</h3>
+    <input type="hidden" id="thresholdItemId" value="">
+    <div class="threshold-slider-container">
+      <div id="thresholdSlider" class="threshold-slider">
+        <div class="slider-track" style="position:absolute;left:0;right:0;top:50%;height:6px;background:#ddd;border-radius:3px;transform:translateY(-50%);"></div>
+        <div id="sliderRange" style="position:absolute;top:50%;height:6px;background:linear-gradient(90deg,#4caf50,#ffeb3b);border-radius:3px;transform:translateY(-50%);"></div>
+        <div id="greenHandle" class="slider-handle" style="position:absolute;width:16px;height:16px;border-radius:50%;background:#4caf50;border:2px solid #fff;box-shadow:0 1px 2px rgba(0,0,0,0.2);transform:translate(-50%,-50%);top:50%;"></div>
+        <div id="yellowHandle" class="slider-handle" style="position:absolute;width:16px;height:16px;border-radius:50%;background:#ffeb3b;border:2px solid #fff;box-shadow:0 1px 2px rgba(0,0,0,0.2);transform:translate(-50%,-50%);top:50%;"></div>
+      </div>
+
+      <div class="slider-values">
+        <div class="slider-value"><div class="color-indicator" style="background:#4caf50"></div><div id="greenValue">0</div></div>
+        <div class="slider-value"><div class="color-indicator" style="background:#ffeb3b"></div><div id="yellowValue">0</div></div>
+      </div>
+    </div>
+
+    <div style="margin-top:0.5rem;display:flex;gap:1rem;align-items:center;">
+      <label><input type="radio" name="thresholdDirection" id="dirAbove" value="above"> 数値が大きいほど良い</label>
+      <label><input type="radio" name="thresholdDirection" id="dirBelow" value="below"> 数値が小さいほど良い</label>
+    </div>
+
+    <div style="margin-top:0.5rem;">
+      <label>単位 <input id="itemUnit" class="tracker-input" /></label>
+    </div>
+
+    <div style="display:flex;gap:0.5rem;margin-top:1rem;justify-content:flex-end;">
+      <button id="thresholdCancelBtn" class="btn">キャンセル</button>
+      <button id="thresholdSaveBtn" class="btn btn-primary">保存</button>
+    </div>
+  </div>
+</div>

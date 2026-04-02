@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>📈 習慣トラッカー | Checkin App</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📈</text></svg>">
+  <link rel="stylesheet" href="../common/app-styles.css">
+</head>
+<body>
+  <!-- 共通ヘッダーの読み込み -->
+  <div id="header-placeholder"></div>
+
+  <div class="container">
+    <div class="card">
+      <div class="card-content">
+        <!-- 設定コンテナ（横並び） -->
+        <div class="tracker-settings-container" style="display: flex; flex-wrap: wrap; gap: 2rem; align-items: flex-start; margin-bottom: 1.5rem;">
+          <!-- ユーザー切り替えドロップダウン -->
+          <div class="user-switcher-container" style="min-width: 400px; max-width: 100%;">
+            <h4 style="margin: 0 0 0.5rem 0; color: #2c3e50;">👤 ユーザー選択</h4>
+            <select id="userSwitcherSelect" class="date-filter-select" style="width: 100%; min-width: 350px; max-width: 100%; background-color: #f5f5f5; color: #2c3e50; border: 2px solid #3498db; font-weight: 600; padding: 0.5rem; font-size: 0.9rem;">
+              <option value="" style="background-color: #ffffff; color: #2c3e50;">自分のトラッカー</option>
+            </select>
+            <div id="userRoleInfo" style="margin-top: 0.5rem; font-size: 0.85rem; color: #666;"></div>
+          </div>
+
+          <!-- 列表示切り替えボタン（非表示） -->
+          <div class="column-toggle-container" style="display: none;">
+            <h4 style="margin: 0 0 0.5rem 0; color: #2c3e50;">📊 表示列設定</h4>
+            <div class="column-toggle-buttons">
+              <button class="column-toggle-btn" data-column="toggle">開く</button>
+              <button class="column-toggle-btn" data-column="action">操作</button>
+              <button class="column-toggle-btn" data-column="type">種別</button>
+              <button class="column-toggle-btn" data-column="setting">設定</button>
+            </div>
+            <div style="margin-top: 0.5rem; font-size: 0.8rem; color: #666;">
+              💾 自動保存
+            </div>
+          </div>
+
+          <!-- 日付フィルター -->
+          <div class="date-filter-container" style="min-width: 200px;">
+            <h4 style="margin: 0 0 0.5rem 0; color: #2c3e50;">📅 表示期間設定</h4>
+            <select id="dateFilterSelect" class="date-filter-select">
+              <option value="today">今日のみ</option>
+              <option value="week" selected>今週</option>
+              <option value="month">今月</option>
+              <option value="lastMonth">先月</option>
+            </select>
+          </div>
+
+          <!-- プライベートモード -->
+          <div class="private-mode-container" style="min-width: 180px;">
+            <button id="privateModeToggle" class="column-toggle-btn" style="background: #e74c3c; color: white; width: 100%;" title="プライベートモード：非公開項目を隠す">🔒 プライベートモードON</button>
+          </div>
+
+          <!-- 共有ボタン -->
+          <div class="share-container" style="min-width: 180px; display: none;">
+            <button id="shareButton" class="column-toggle-btn" style="background: #3498db; color: white; width: 100%;" title="トラッカーデータを他のユーザーと共有">🔗 データを共有</button>
+          </div>
+        </div>
+        
+        <div id="loadingMessage" class="loading-message">データ読み込み中...</div>
+        <div id="emptyFtaWarning" style="display:none;"></div>
+        
+        <div class="tracker-table-container" id="trackerTableContainer" style="display:none;">
+          <div class="tracker-table-wrapper">
+            <div class="fixed-columns">
+              <table id="fixedTable"></table>
+            </div>
+            <div class="scrollable-columns">
+              <table id="scrollableTable"></table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <h3>📅 習慣カレンダー（月間一覧）</h3>
+      </div>
+      <div class="card-content">
+        <div id="habitCalendarContainer"></div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- JavaScript -->
+  <!-- Modal placeholders; HTML fragments will be loaded dynamically to avoid inline HTML -->
+  <div id="modal-placeholder"></div>
+  <div id="thresholdModal-placeholder"></div>
+  <div id="shareModal-placeholder"></div>
+  <script type="module" src="./tracker.js"></script>
+
+</body>
+</html>

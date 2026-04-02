@@ -1,0 +1,74 @@
+
+Running 4 tests using 1 worker
+
+  ✘  1 [Desktop Chromium] › tests\role-responsive.spec.js:36:7 › Role: clientManager › pc-mobile - shows role display and key UI (7.7s)
+  ✘  2 [Desktop Chromium] › tests\role-responsive.spec.js:36:7 › Role: clientManager › mobile-sm - shows role display and key UI (7.2s)
+  ✘  3 [Desktop Chromium] › tests\role-responsive.spec.js:36:7 › Role: clientManager › pc-full - shows role display and key UI (7.1s)
+  ✘  4 [Desktop Chromium] › tests\role-responsive.spec.js:36:7 › Role: clientManager › mobile-full - shows role display and key UI (6.9s)
+
+
+  1) [Desktop Chromium] › tests\role-responsive.spec.js:36:7 › Role: clientManager › pc-mobile - shows role display and key UI 
+
+    Error: Expected role display "クライアント管理者" to appear for role "clientManager" in viewport "pc-mobile". Found: none. Saved screenshot: tests/e2e-snapshots/clientManager-pc-mobile.png
+
+      111 |           const foundSummary = debugTexts.length ? debugTexts.join(' | ') : 'none';
+      112 |           const msg = `Expected role display "${roleText}" to appear for role "${role}" in viewport "${vp.name}". Found: ${foundSummary}. Saved screenshot: ${snapPath}`;
+    > 113 |           throw new Error(msg);
+          |                 ^
+      114 |         }
+      115 |
+      116 |         // take screenshot for visual confirmation (success)
+        at C:\Users\2carmode\Documents\Develoment\jibunfta_moti_sb\tests\role-responsive.spec.js:113:17
+
+    Error Context: test-results\tests-role-responsive-Role-acb9a-ows-role-display-and-key-UI-Desktop-Chromium\error-context.md
+
+  2) [Desktop Chromium] › tests\role-responsive.spec.js:36:7 › Role: clientManager › mobile-sm - shows role display and key UI 
+
+    Error: Expected role display "クライアント管理者" to appear for role "clientManager" in viewport "mobile-sm". Found: none. Saved screenshot: tests/e2e-snapshots/clientManager-mobile-sm.png
+
+      111 |           const foundSummary = debugTexts.length ? debugTexts.join(' | ') : 'none';
+      112 |           const msg = `Expected role display "${roleText}" to appear for role "${role}" in viewport "${vp.name}". Found: ${foundSummary}. Saved screenshot: ${snapPath}`;
+    > 113 |           throw new Error(msg);
+          |                 ^
+      114 |         }
+      115 |
+      116 |         // take screenshot for visual confirmation (success)
+        at C:\Users\2carmode\Documents\Develoment\jibunfta_moti_sb\tests\role-responsive.spec.js:113:17
+
+    Error Context: test-results\tests-role-responsive-Role-b272c-ows-role-display-and-key-UI-Desktop-Chromium\error-context.md
+
+  3) [Desktop Chromium] › tests\role-responsive.spec.js:36:7 › Role: clientManager › pc-full - shows role display and key UI 
+
+    Error: Expected role display "クライアント管理者" to appear for role "clientManager" in viewport "pc-full". Found: none. Saved screenshot: tests/e2e-snapshots/clientManager-pc-full.png
+
+      111 |           const foundSummary = debugTexts.length ? debugTexts.join(' | ') : 'none';
+      112 |           const msg = `Expected role display "${roleText}" to appear for role "${role}" in viewport "${vp.name}". Found: ${foundSummary}. Saved screenshot: ${snapPath}`;
+    > 113 |           throw new Error(msg);
+          |                 ^
+      114 |         }
+      115 |
+      116 |         // take screenshot for visual confirmation (success)
+        at C:\Users\2carmode\Documents\Develoment\jibunfta_moti_sb\tests\role-responsive.spec.js:113:17
+
+    Error Context: test-results\tests-role-responsive-Role-c59cc-ows-role-display-and-key-UI-Desktop-Chromium\error-context.md
+
+  4) [Desktop Chromium] › tests\role-responsive.spec.js:36:7 › Role: clientManager › mobile-full - shows role display and key UI 
+
+    Error: Expected role display "クライアント管理者" to appear for role "clientManager" in viewport "mobile-full". Found: none. Saved screenshot: tests/e2e-snapshots/clientManager-mobile-full.png
+
+      111 |           const foundSummary = debugTexts.length ? debugTexts.join(' | ') : 'none';
+      112 |           const msg = `Expected role display "${roleText}" to appear for role "${role}" in viewport "${vp.name}". Found: ${foundSummary}. Saved screenshot: ${snapPath}`;
+    > 113 |           throw new Error(msg);
+          |                 ^
+      114 |         }
+      115 |
+      116 |         // take screenshot for visual confirmation (success)
+        at C:\Users\2carmode\Documents\Develoment\jibunfta_moti_sb\tests\role-responsive.spec.js:113:17
+
+    Error Context: test-results\tests-role-responsive-Role-69f05-ows-role-display-and-key-UI-Desktop-Chromium\error-context.md
+
+  4 failed
+    [Desktop Chromium] › tests\role-responsive.spec.js:36:7 › Role: clientManager › pc-mobile - shows role display and key UI 
+    [Desktop Chromium] › tests\role-responsive.spec.js:36:7 › Role: clientManager › mobile-sm - shows role display and key UI 
+    [Desktop Chromium] › tests\role-responsive.spec.js:36:7 › Role: clientManager › pc-full - shows role display and key UI 
+    [Desktop Chromium] › tests\role-responsive.spec.js:36:7 › Role: clientManager › mobile-full - shows role display and key UI 

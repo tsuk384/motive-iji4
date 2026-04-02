@@ -1,0 +1,37 @@
+{
+  "report": "/home/yutotsukamoto/work/jibunfta_moti_sb/test-results/playwright-report.json",
+  "summary": {
+    "passed": 0,
+    "failed": 1,
+    "skipped": 0,
+    "flaky": 0,
+    "timedOut": 0
+  },
+  "stats": {
+    "startTime": "2026-01-14T12:37:02.677Z",
+    "duration": 32986.888999999996,
+    "expected": 0,
+    "skipped": 0,
+    "unexpected": 1,
+    "flaky": 0
+  },
+  "failures": [
+    {
+      "context": "tests/jibunfta-ui.spec.js > jibunFTA UI (basic) > view mode toggle switches between full and dual",
+      "status": "timedOut",
+      "duration": 30180,
+      "error": {
+        "message": "\u001b[31mTest timeout of 30000ms exceeded.\u001b[39m",
+        "stack": "\u001b[31mTest timeout of 30000ms exceeded.\u001b[39m"
+      },
+      "attachments": [
+        {
+          "name": "error-context",
+          "contentType": "text/markdown",
+          "path": "/home/yutotsukamoto/work/jibunfta_moti_sb/test-results/tests-jibunfta-ui-jibunFTA-22a0f-tches-between-full-and-dual/error-context.md"
+        }
+      ]
+    }
+  ],
+  "timestamp": "2026-01-14T12:37:35.761Z"
+}

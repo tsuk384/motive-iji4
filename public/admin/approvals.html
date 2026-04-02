@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>承認管理 | Checkin App</title>
+  <link rel="stylesheet" href="../common/app-styles.css">
+  <style>
+    .container { max-width:900px; margin:2rem auto; padding:1rem; }
+    .index-alert { background: #fff7db; border: 1px solid #f5da7a; border-radius: 8px; margin-bottom: 1rem; padding: 0.6rem; color: #856404; }
+    .request { border:1px solid var(--border-light); padding:0.75rem; border-radius:8px; margin-bottom:0.75rem; display:flex; justify-content:space-between; align-items:center; }
+    .meta { font-size:0.9rem; color:var(--text-secondary); }
+    .actions button { margin-left:0.5rem; }
+  </style>
+</head>
+<body>
+  <div id="header-placeholder"></div>
+  <div class="container">
+    <h1>サインアップ承認管理</h1>
+    <p class="meta">保留中のアクセスリクエストを確認し、承認または却下してください。</p>
+    <div id="requests"></div>
+  </div>
+
+  <script type="module">
+    import HeaderLoader from '../common/header-loader.js';
+    window.HeaderLoader = HeaderLoader;
+  </script>
+  <script type="module" src="approvals.js"></script>
+</body>
+</html>

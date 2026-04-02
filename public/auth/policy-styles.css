@@ -1,0 +1,11 @@
+.policy-container { max-width:900px; margin:0 auto; padding:3rem 2rem; }
+.policy-header { margin-bottom:2rem; }
+.policy-header h1 { margin:0 0 1rem 0; }
+.policy-content { line-height:1.8; color:#333; }
+.policy-content h2 { margin-top:2rem; margin-bottom:1rem; color:#1f80e0; border-bottom:2px solid #e0e0e0; padding-bottom:0.5rem; }
+.policy-content h3 { margin-top:1.5rem; margin-bottom:0.75rem; color:#333; }
+.policy-content ul, .policy-content ol { margin:1rem 0; padding-left:2rem; }
+.policy-content li { margin:0.5rem 0; }
+.policy-content p { margin:1rem 0; }
+.back-button { display:inline-block; margin-bottom:2rem; padding:0.75rem 1.5rem; background:#f0f0f0; border:1px solid #ddd; border-radius:8px; text-decoration:none; color:#333; font-weight:600; transition:all 0.3s ease; cursor:pointer; border:none; }
+.back-button:hover { background:#e0e0e0; }
