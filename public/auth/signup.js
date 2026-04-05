@@ -80,6 +80,7 @@ async function createAccessRequest(user, method) {
       return;
     }
 
+    console.log('access_requests 作成開始', { uid: user.uid, method, requestedRole });
     const reqRef = await addDoc(collection(db, 'access_requests'), {
       uid: user.uid,
       email: user.email || null,
@@ -130,6 +131,7 @@ async function createAccessRequest(user, method) {
     // to avoid duplication. access_requests is the single source of truth for pending approvals.
   } catch (err) {
     console.error('アクセスリクエスト作成エラー:', err);
+    throw err;
   }
 }
 
@@ -159,7 +161,7 @@ async function signupWithGoogle() {
     showApprovalWaiting();
   } catch (err) {
     console.error('Google サインアップエラー:', err);
-    showError('Googleによる登録に失敗しました: ' + (err.message || err));
+    showError('Google登録または申請作成に失敗しました: ' + (err.message || err));
   }
 }
 
@@ -190,7 +192,7 @@ async function signupWithMicrosoft() {
     showApprovalWaiting();
   } catch (err) {
     console.error('Microsoft サインアップエラー:', err);
-    showError('Microsoftによる登録に失敗しました: ' + (err.message || err));
+    showError('Microsoft登録または申請作成に失敗しました: ' + (err.message || err));
   }
 }
 
